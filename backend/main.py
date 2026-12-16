@@ -28,7 +28,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Server xotirasidagi vaqtinchalik buyurtmalar va holat (restart bo'lsa tozalanadi)
 ORDERS_DB: List[Dict[str, Any]] = []
 ORDER_COUNTER = 100
 
@@ -136,11 +135,63 @@ async def create_order(request: Request) -> JSONResponse:
         data = {}
 
     ORDER_COUNTER += 1
+    chat_id = data.get("chat_id")
+    status = data.get("status", "Yangi")
+    customer_name = data.get("customer_name", "Mehmon")
+    total = data.get("total", 0)
+
     order = {
         "id": ORDER_COUNTER,
+        "chat_id": chat_id,
+        "status": status,
         "created_at": datetime.utcnow().isoformat() + "Z",
         "payload": data,
     }
     ORDERS_DB.insert(0, order)
 
+    if chat_id:
+        await send_telegram_message(
+            chat_id=int(chat_id),
+            text=(
+                f"Buyurtmangiz qabul qilindi (#{ORDER_COUNTER})!\n"
+                f"Mijoz: {customer_name}\n"
+                f"Jami: {total} so‘m\n"
+                f"Holati: {status}"
+            ),
+            with_webapp=False,
+        )
+
     return JSONResponse({"ok": True, "order": order, "orders": ORDERS_DB})
+
+
+@app.post("/api/orders/{order_id}/status")
+async def update_order_status(order_id: int, request: Request) -> JSONResponse:
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+
+    new_status = (body.get("status") or "").strip()
+    if not new_status:
+        return JSONResponse({"ok": False, "error": "Holat ko‘rsatilmagan"}, status_code=400)
+
+    for order in ORDERS_DB:
+        if order["id"] == order_id:
+            order["status"] = new_status
+            if isinstance(order.get("payload"), dict):
+                order["payload"]["status"] = new_status
+
+            chat_id = order.get("chat_id")
+            if chat_id:
+                await send_telegram_message(
+                    chat_id=int(chat_id),
+                    text=(
+                        f"Buyurtma #{order_id} holati yangilandi!\n"
+                        f"Yangi holat: {new_status}"
+                    ),
+                    with_webapp=False,
+                )
+
+            return JSONResponse({"ok": True, "order": order, "orders": ORDERS_DB})
+
+    return JSONResponse({"ok": False, "error": "Buyurtma topilmadi"}, status_code=404)

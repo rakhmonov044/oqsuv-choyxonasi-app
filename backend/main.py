@@ -34,7 +34,7 @@ ORDER_COUNTER = 100
 async def send_tg(chat_id: int, text: str, with_webapp: bool = False) -> None:
     if not BOT_TOKEN:
         return
-    payload: Dict[str, Any] = {"chat_id": chat_id, "text": text}
+    payload: Dict[str, Any] = {"chat_id": int(chat_id), "text": text}
     if with_webapp and MINI_APP_URL.startswith("https://"):
         payload["reply_markup"] = {
             "inline_keyboard": [[{"text": "Oqsuv Choyxona Mini App", "web_app": {"url": MINI_APP_URL}}]]
@@ -60,7 +60,11 @@ async def webhook(request: Request) -> JSONResponse:
         chat_id = msg["chat"]["id"]
         text = (msg.get("text") or "").strip()
         if text.startswith("/start"):
-            await send_tg(chat_id, "Assalomu alaykum! O‘qchi Oqsuv Choyxonasi botiga xush kelibsiz.", True)
+            await send_tg(
+                chat_id,
+                "Assalomu alaykum! O‘qchi Oqsuv Choyxonasi botiga xush kelibsiz.\nYaratuvchi: @Rakhmonov_U",
+                True,
+            )
         else:
             await send_tg(chat_id, "Menyu va buyurtma uchun Mini App tugmasini bosing:", True)
 
@@ -90,10 +94,13 @@ async def create_order(request: Request) -> JSONResponse:
     ORDER_COUNTER += 1
     chat_id = data.get("chat_id")
     status = data.get("status", "Yangi")
+    total = int(data.get("total", 0) or 0)
+
     order = {
         "id": ORDER_COUNTER,
         "chat_id": chat_id,
         "status": status,
+        "total": total,
         "created_at": datetime.utcnow().isoformat() + "Z",
         "payload": data,
     }
@@ -102,7 +109,7 @@ async def create_order(request: Request) -> JSONResponse:
     if chat_id:
         await send_tg(
             int(chat_id),
-            f"Buyurtma #{ORDER_COUNTER} qabul qilindi!\nJami: {data.get('total', 0)} so‘m\nHolati: {status}",
+            f"Buyurtma #{ORDER_COUNTER} qabul qilindi!\nJoy: {data.get('order_type', '-')}\nJami: {total:,} so‘m\nHolati: {status}".replace(",", " "),
             False,
         )
     return JSONResponse({"ok": True, "order": order, "orders": ORDERS_DB})
@@ -110,6 +117,7 @@ async def create_order(request: Request) -> JSONResponse:
 
 @app.post("/api/orders/{order_id}/status")
 async def update_status(order_id: int, request: Request) -> JSONResponse:
+    global ORDERS_DB
     try:
         body = await request.json()
     except Exception:
@@ -118,6 +126,16 @@ async def update_status(order_id: int, request: Request) -> JSONResponse:
     new_status = (body.get("status") or "").strip()
     if not new_status:
         return JSONResponse({"ok": False, "error": "Holat yo‘q"}, status_code=400)
+
+    if new_status == "Bekor qilindi":
+        target = next((o for o in ORDERS_DB if o["id"] == order_id), None)
+        if not target:
+            return JSONResponse({"ok": False, "error": "Topilmadi"}, status_code=404)
+        chat_id = target.get("chat_id")
+        ORDERS_DB = [o for o in ORDERS_DB if o["id"] != order_id]
+        if chat_id:
+            await send_tg(int(chat_id), f"Buyurtma #{order_id} bekor qilindi va hisob-kitobdan o‘chirildi.", False)
+        return JSONResponse({"ok": True, "deleted_id": order_id, "orders": ORDERS_DB})
 
     for order in ORDERS_DB:
         if order["id"] == order_id:

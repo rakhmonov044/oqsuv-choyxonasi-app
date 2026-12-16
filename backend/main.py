@@ -19,7 +19,6 @@ if "*" not in origins and "https://rakhmonov044.github.io" not in origins:
     origins.append("https://rakhmonov044.github.io")
 
 app = FastAPI(title="Oqsuv Choyxonasi Backend")
-
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins if origins else ["*"],
@@ -32,92 +31,46 @@ ORDERS_DB: List[Dict[str, Any]] = []
 ORDER_COUNTER = 100
 
 
-async def send_telegram_message(chat_id: int, text: str, with_webapp: bool = True) -> None:
+async def send_tg(chat_id: int, text: str, with_webapp: bool = False) -> None:
     if not BOT_TOKEN:
         return
-
-    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-    payload: Dict[str, Any] = {
-        "chat_id": chat_id,
-        "text": text,
-    }
-
+    payload: Dict[str, Any] = {"chat_id": chat_id, "text": text}
     if with_webapp and MINI_APP_URL.startswith("https://"):
         payload["reply_markup"] = {
-            "inline_keyboard": [
-                [
-                    {
-                        "text": "Oqsuv Choyxona Mini App",
-                        "web_app": {"url": MINI_APP_URL},
-                    }
-                ]
-            ]
+            "inline_keyboard": [[{"text": "Oqsuv Choyxona Mini App", "web_app": {"url": MINI_APP_URL}}]]
         }
-
     async with httpx.AsyncClient(timeout=20.0) as client:
-        await client.post(url, json=payload)
+        await client.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage", json=payload)
 
 
 @app.get("/")
 async def root() -> Dict[str, Any]:
-    return {
-        "ok": True,
-        "service": "oqsuv-choyxonasi-app",
-        "orders_count": len(ORDERS_DB),
-    }
-
-
-@app.get("/health")
-async def health() -> Dict[str, Any]:
-    return {"ok": True, "status": "live"}
+    return {"ok": True, "service": "oqsuv-choyxonasi-app", "orders_count": len(ORDERS_DB)}
 
 
 @app.post("/webhook")
-async def telegram_webhook(request: Request) -> JSONResponse:
+async def webhook(request: Request) -> JSONResponse:
     try:
         update = await request.json()
     except Exception:
         return JSONResponse({"ok": True})
 
-    message = update.get("message") or update.get("edited_message")
-    if message:
-        chat = message.get("chat") or {}
-        chat_id = chat.get("id")
-        text = (message.get("text") or "").strip()
+    msg = update.get("message") or update.get("edited_message")
+    if msg and (msg.get("chat") or {}).get("id"):
+        chat_id = msg["chat"]["id"]
+        text = (msg.get("text") or "").strip()
+        if text.startswith("/start"):
+            await send_tg(chat_id, "Assalomu alaykum! O‘qchi Oqsuv Choyxonasi botiga xush kelibsiz.", True)
+        else:
+            await send_tg(chat_id, "Menyu va buyurtma uchun Mini App tugmasini bosing:", True)
 
-        if chat_id:
-            if text.startswith("/start"):
-                await send_telegram_message(
-                    chat_id=chat_id,
-                    text=(
-                        "Assalomu alaykum! O‘qchi Oqsuv Choyxonasi botiga xush kelibsiz.\n"
-                        "Menyuni ko‘rish va buyurtma berish uchun pastdagi tugmani bosing:"
-                    ),
-                    with_webapp=True,
-                )
-            elif text == "/help":
-                await send_telegram_message(
-                    chat_id=chat_id,
-                    text="Buyurtma berish uchun /start bosing yoki Mini App tugmasini oching.",
-                    with_webapp=True,
-                )
-            else:
-                await send_telegram_message(
-                    chat_id=chat_id,
-                    text="Buyurtmalar va menyu Mini App orqali qabul qilinadi. Pastdagi tugmani bosing:",
-                    with_webapp=True,
-                )
-
-    callback = update.get("callback_query")
-    if callback and BOT_TOKEN:
-        callback_id = callback.get("id")
-        if callback_id:
-            async with httpx.AsyncClient(timeout=15.0) as client:
-                await client.post(
-                    f"https://api.telegram.org/bot{BOT_TOKEN}/answerCallbackQuery",
-                    json={"callback_query_id": callback_id},
-                )
-
+    cb = update.get("callback_query")
+    if cb and cb.get("id") and BOT_TOKEN:
+        async with httpx.AsyncClient(timeout=15.0) as client:
+            await client.post(
+                f"https://api.telegram.org/bot{BOT_TOKEN}/answerCallbackQuery",
+                json={"callback_query_id": cb["id"]},
+            )
     return JSONResponse({"ok": True})
 
 
@@ -137,9 +90,6 @@ async def create_order(request: Request) -> JSONResponse:
     ORDER_COUNTER += 1
     chat_id = data.get("chat_id")
     status = data.get("status", "Yangi")
-    customer_name = data.get("customer_name", "Mehmon")
-    total = data.get("total", 0)
-
     order = {
         "id": ORDER_COUNTER,
         "chat_id": chat_id,
@@ -150,22 +100,16 @@ async def create_order(request: Request) -> JSONResponse:
     ORDERS_DB.insert(0, order)
 
     if chat_id:
-        await send_telegram_message(
-            chat_id=int(chat_id),
-            text=(
-                f"Buyurtmangiz qabul qilindi (#{ORDER_COUNTER})!\n"
-                f"Mijoz: {customer_name}\n"
-                f"Jami: {total} so‘m\n"
-                f"Holati: {status}"
-            ),
-            with_webapp=False,
+        await send_tg(
+            int(chat_id),
+            f"Buyurtma #{ORDER_COUNTER} qabul qilindi!\nJami: {data.get('total', 0)} so‘m\nHolati: {status}",
+            False,
         )
-
     return JSONResponse({"ok": True, "order": order, "orders": ORDERS_DB})
 
 
 @app.post("/api/orders/{order_id}/status")
-async def update_order_status(order_id: int, request: Request) -> JSONResponse:
+async def update_status(order_id: int, request: Request) -> JSONResponse:
     try:
         body = await request.json()
     except Exception:
@@ -173,25 +117,15 @@ async def update_order_status(order_id: int, request: Request) -> JSONResponse:
 
     new_status = (body.get("status") or "").strip()
     if not new_status:
-        return JSONResponse({"ok": False, "error": "Holat ko‘rsatilmagan"}, status_code=400)
+        return JSONResponse({"ok": False, "error": "Holat yo‘q"}, status_code=400)
 
     for order in ORDERS_DB:
         if order["id"] == order_id:
             order["status"] = new_status
             if isinstance(order.get("payload"), dict):
                 order["payload"]["status"] = new_status
-
-            chat_id = order.get("chat_id")
-            if chat_id:
-                await send_telegram_message(
-                    chat_id=int(chat_id),
-                    text=(
-                        f"Buyurtma #{order_id} holati yangilandi!\n"
-                        f"Yangi holat: {new_status}"
-                    ),
-                    with_webapp=False,
-                )
-
+            if order.get("chat_id"):
+                await send_tg(int(order["chat_id"]), f"Buyurtma #{order_id} holati: {new_status}", False)
             return JSONResponse({"ok": True, "order": order, "orders": ORDERS_DB})
 
-    return JSONResponse({"ok": False, "error": "Buyurtma topilmadi"}, status_code=404)
+    return JSONResponse({"ok": False, "error": "Topilmadi"}, status_code=404)

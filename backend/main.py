@@ -1,6 +1,6 @@
 import os
 import random
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Dict, List
 
 import httpx
@@ -72,13 +72,13 @@ PLACES_DB: List[Dict[str, Any]] = default_places()
 def get_role_by_tg_id(tg_id: Any) -> str:
     try:
         uid = int(tg_id)
-    except Exception:
+    except (TypeError, ValueError):
         return "guest"
     if uid == OWNER_ID:
         return "owner"
     for s in STAFF_DB:
         if int(s.get("id", 0)) == uid:
-            return s.get("role", "guest")
+            return str(s.get("role", "guest"))
     return "guest"
 
 
@@ -90,8 +90,11 @@ async def send_tg(chat_id: int, text: str, with_webapp: bool = False) -> None:
         payload["reply_markup"] = {
             "inline_keyboard": [[{"text": "Oqsuv Choyxona Mini App", "web_app": {"url": MINI_APP_URL}}]]
         }
-    async with httpx.AsyncClient(timeout=20.0) as client:
-        await client.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage", json=payload)
+    try:
+        async with httpx.AsyncClient(timeout=20.0) as client:
+            await client.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage", json=payload)
+    except httpx.HTTPError:
+        pass
 
 
 @app.get("/")
@@ -153,11 +156,14 @@ async def webhook(request: Request) -> JSONResponse:
 
     cb = update.get("callback_query")
     if cb and cb.get("id") and BOT_TOKEN:
-        async with httpx.AsyncClient(timeout=15.0) as client:
-            await client.post(
-                f"https://api.telegram.org/bot{BOT_TOKEN}/answerCallbackQuery",
-                json={"callback_query_id": cb["id"]},
-            )
+        try:
+            async with httpx.AsyncClient(timeout=15.0) as client:
+                await client.post(
+                    f"https://api.telegram.org/bot{BOT_TOKEN}/answerCallbackQuery",
+                    json={"callback_query_id": cb["id"]},
+                )
+        except httpx.HTTPError:
+            pass
     return JSONResponse({"ok": True})
 
 
@@ -237,7 +243,7 @@ async def create_order(request: Request) -> JSONResponse:
         "waiter_id": waiter_id,
         "waiter_name": waiter_name,
         "waiter_fee": waiter_fee,
-        "created_at": datetime.utcnow().isoformat() + "Z",
+        "created_at": datetime.now(timezone.utc).isoformat(),
         "payload": data,
     }
     ORDERS_DB.insert(0, order)

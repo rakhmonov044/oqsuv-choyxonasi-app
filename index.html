@@ -3,1287 +3,801 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>O’qchi Oqsuv Choyxonasi</title>
+  <title>O‘qchi Oqsuv Choyxonasi</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0e1013;
-      --card: #171a20;
-      --surface: #20242c;
-      --text: #f5f7fa;
-      --muted: #9aa2b1;
-      --accent: #e54826;
-      --accent-soft: rgba(229, 72, 38, 0.16);
-      --promo-bg: #123524;
-      --promo-accent: #34d399;
-      --border: #282e3a;
-      --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.16);
+      --bg-1: #090d16;
+      --bg-2: #111b2e;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #f43f5e;
+      --glass: rgba(255, 255, 255, 0.07);
+      --glass-strong: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
-    body.light {
-      --bg: #f4f5f7;
-      --card: #ffffff;
-      --surface: #f9fafb;
-      --text: #14171f;
-      --muted: #6b7280;
-      --accent: #e54826;
-      --accent-soft: rgba(229, 72, 38, 0.12);
-      --promo-bg: #e7f6ee;
-      --promo-accent: #0f766e;
-      --border: #e5e7eb;
-      --danger: #b91c1c;
-      --danger-soft: rgba(185, 28, 28, 0.12);
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       color: var(--text);
-      padding-bottom: 104px;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(34, 197, 94, 0.16), transparent 42%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      padding-bottom: 92px;
     }
-    .topbar {
-      padding: 12px 16px 6px;
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .header {
+      padding: 18px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-    }
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .topbar-left::-webkit-scrollbar { display: none; }
-    .nav-pill {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .nav-pill.active {
-      background: var(--text);
-      color: var(--card);
-      border-color: var(--text);
-    }
-    .icon-btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .store-header {
-      padding: 4px 16px 10px;
-    }
-    .store-title {
-      margin: 0;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      line-height: 1.15;
-    }
-    .store-sub {
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .store-sub strong { color: var(--text); font-size: 13px; }
-    .winter-card {
-      margin: 4px 16px 10px;
-      background: var(--promo-bg);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-      border-radius: 14px;
-      padding: 11px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .winter-card .w-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--promo-accent);
-    }
-    .winter-card .w-desc {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .cat-bar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      gap: 18px;
-      padding: 10px 16px 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .cat-bar::-webkit-scrollbar { display: none; }
-    .cat-tab {
-      background: none;
-      border: none;
-      border-bottom: 2.5px solid transparent;
-      color: var(--muted);
-      padding: 8px 2px 10px;
-      font-size: 13.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .cat-tab.active {
-      color: var(--text);
-      border-bottom-color: var(--text);
-    }
-    .container { padding: 12px 16px; }
-    .search-input {
-      width: 100%;
-      padding: 10px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 13.5px;
-      margin-bottom: 12px;
-    }
-    .section-heading {
-      font-size: 19px;
-      font-weight: 800;
-      margin: 2px 0 12px;
-      letter-spacing: -0.2px;
-    }
-    /* 2 ustunli ixcham kvadrat kartochkalar (skrenshotdagidek) */
-    .eats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
-    .eats-card {
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-    }
-    .img-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 16px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .img-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 12px;
-      gap: 4px;
-      padding: 8px;
-      text-align: center;
-    }
-    .winter-tag-pill {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      background: #1d4ed8;
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 7px;
-      border-radius: 999px;
-    }
-    .plus-btn {
-      position: absolute;
-      right: 8px;
-      bottom: 8px;
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 20px;
+
+    .brand-title {
+      font-size: 19px;
       font-weight: 700;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      letter-spacing: -0.02em;
     }
-    .eats-price {
-      margin-top: 8px;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .eats-name {
-      margin-top: 2px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.3;
-    }
-    .eats-meta {
-      margin-top: 2px;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .field { margin-bottom: 10px; }
-    .field label {
-      display: block;
+
+    .brand-sub {
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-top: 3px;
     }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 11px;
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13.5px;
+      white-space: nowrap;
     }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #eab308;
+    }
+
+    .dot.online {
+      background: var(--accent-2);
+      box-shadow: 0 0 10px var(--accent-2);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 8px;
+      border-radius: 15px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--glass-strong);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cat-chip.active {
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--text);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .dish-card {
+      padding: 15px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dish-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .dish-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .dish-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 6px;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .btn {
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--glass-strong);
       color: var(--text);
-      border-radius: 11px;
-      padding: 8px 12px;
-      font-size: 12.5px;
-      font-weight: 700;
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
+      transition: 0.18s ease;
     }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
     .btn-primary {
-      background: var(--accent);
+      background: linear-gradient(135deg, #0284c7, #22c55e);
+      border: none;
       color: #fff;
-      border-color: var(--accent);
     }
+
     .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: transparent;
+      background: rgba(244, 63, 94, 0.18);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fda4af;
     }
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
+
+    .card-box {
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 16px;
       font-weight: 700;
-      background: var(--accent-soft);
-      color: var(--accent);
+      margin-bottom: 10px;
     }
+
+    .input, .select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(9, 13, 22, 0.65);
+      color: var(--text);
+      font-size: 13px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
     .kpi-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
+
     .kpi {
-      background: var(--card);
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
     }
-    .kpi .lbl { font-size: 11.5px; color: var(--muted); }
-    .kpi .val { font-size: 15px; font-weight: 800; margin-top: 4px; }
-    /* Pastki doimiy panel */
-    .bottom-dock {
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .order-item {
+      padding: 13px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .bottom-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 40;
-      background: var(--bg);
+      padding: 12px 16px 16px;
+      background: rgba(9, 13, 22, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid var(--border);
-      padding: 8px 14px 12px;
     }
-    .delivery-strip {
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    .delivery-strip span { color: var(--accent); font-weight: 700; }
-    .order-action-btn {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 13px 16px;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 14.5px;
-      font-weight: 800;
+
+    .bottom-inner {
+      max-width: 540px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      cursor: pointer;
+      gap: 12px;
     }
-    .order-action-btn:disabled { opacity: 0.6; }
-    /* Modal (Taom tanlash / Porsiya / Qo'shimcha) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      z-index: 50;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .modal-sheet {
-      width: 100%;
-      max-width: 540px;
-      max-height: 86vh;
-      overflow-y: auto;
-      background: var(--card);
-      border-top-left-radius: 20px;
-      border-top-right-radius: 20px;
-      padding: 16px;
-      border-top: 1px solid var(--border);
-    }
-    .opt-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .opt-chip {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 6px 10px;
-      border-radius: 9px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .opt-chip.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 700;
-    }
+
     .toast {
       position: fixed;
-      top: 56px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      background: #111827;
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.15);
-      padding: 8px 15px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 16px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
-      z-index: 70;
-      display: none;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
     }
-    .preview-thumb {
-      width: 100%;
-      max-height: 140px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-top: 8px;
-      display: none;
+
+    .toast.show {
+      opacity: 1;
     }
   </style>
 </head>
 <body>
-  <div class="toast" id="toast"></div>
-
-  <div class="topbar">
-    <div class="topbar-left">
-      <button class="nav-pill active" data-view="menu" type="button">❄️ Menyu</button>
-      <button class="nav-pill" data-view="checkout" type="button">🛒 Savatcha (<span id="cart-badge">0</span>)</button>
-      <button class="nav-pill" data-view="orders" type="button">📦 Buyurtmalarim</button>
-      <button class="nav-pill" id="admin-tab-btn" data-view="admin" type="button" style="display:none;">🛠️ Admin</button>
-    </div>
-    <button class="icon-btn" id="theme-toggle" type="button">☀️ / 🌙</button>
-  </div>
-
-  <div class="store-header">
-    <h1 class="store-title">O’qchi Oqsuv Choyxonasi</h1>
-    <div class="store-sub">
-      <span>★ <strong>4.9</strong> (O’qchi • Qishki mavsum)</span>
-      <span>•</span>
-      <span id="user-greeting">20–35 daq</span>
-    </div>
-  </div>
-
-  <div class="winter-card">
-    <div>
-      <div class="w-title">❄️ Qishki issiq dasturxon</div>
-      <div class="w-desc">Issiq osh, shashlik va choynakli choy — buyurtma holati Telegramga yuboriladi</div>
-    </div>
-  </div>
-
-  <div class="cat-bar" id="category-bar"></div>
+  <div id="toast" class="toast"></div>
 
   <div class="container">
+    <div class="header glass">
+      <div>
+        <div class="brand-title">O‘qchi Oqsuv Choyxonasi</div>
+        <div class="brand-sub">Milliy taomlar • Tezkor buyurtma • Glass UI</div>
+      </div>
+      <div class="status-pill">
+        <span id="statusDot" class="dot"></span>
+        <span id="statusText">Ulanmoqda...</span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="menu" onclick="switchTab('menu')">Menyu</button>
+      <button class="tab-btn" data-tab="cart" onclick="switchTab('cart')">Savat (<span id="cartCount">0</span>)</button>
+      <button class="tab-btn" data-tab="orders" onclick="switchTab('orders')">Buyurtmalar</button>
+      <button class="tab-btn" data-tab="admin" onclick="switchTab('admin')">Admin</button>
+    </div>
+
     <!-- MENYU -->
-    <div id="view-menu">
-      <input class="search-input" id="search-input" type="text" placeholder="Taom, kabob yoki choy qidiring..." />
-      <div class="section-heading" id="section-title">Qishki issiq taomlar</div>
-      <div class="eats-grid" id="dishes-grid"></div>
+    <div id="tab-menu" class="section active">
+      <div id="categories" class="categories"></div>
+      <div id="dishesList"></div>
     </div>
 
-    <!-- SAVATCHA VA RASMIYLASHTIRISH -->
-    <div id="view-checkout" style="display:none;">
-      <div class="card">
-        <div class="section-heading" style="font-size:16px;">Savatcha tarkibi</div>
-        <div id="cart-items-box"></div>
+    <!-- SAVAT -->
+    <div id="tab-cart" class="section">
+      <div class="card-box glass">
+        <div class="card-title">Savatdagi taomlar</div>
+        <div id="cartItems"></div>
       </div>
 
-      <div class="card">
-        <div class="section-heading" style="font-size:16px;">Buyurtma ma’lumotlari</div>
-        <div class="field">
-          <label>Qabul qilish turi</label>
-          <select id="delivery-type">
-            <option value="DELIVERY">Uyga yetkazib berish</option>
-            <option value="PICKUP">Oshxonadan olib ketish</option>
-            <option value="DINE_IN">Zal uchun buyurtma</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Telefon raqami</label>
-          <input id="customer-phone" type="tel" placeholder="+998 90 123 45 67" />
-        </div>
-        <div class="field">
-          <label>Manzil / Mo‘ljal</label>
-          <input id="customer-address" type="text" placeholder="O’qchi qishlog‘i, ko‘cha va uy..." />
-        </div>
-        <div class="field">
-          <label>To‘lov usuli</label>
-          <select id="payment-method">
-            <option value="CASH">Naqd pul</option>
-            <option value="CARD">Bank kartasi</option>
-            <option value="TELEGRAM_PAYMENTS">Telegram Payments</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Izoh</label>
-          <textarea id="order-note" rows="2" placeholder="Qo‘shimcha tilak yoki izoh..."></textarea>
-        </div>
+      <div class="card-box glass">
+        <div class="card-title">Buyurtma ma’lumotlari</div>
+        <input id="customerName" class="input" type="text" placeholder="Ismingiz (masalan: Ulug‘bek)" />
+        <input id="customerPhone" class="input" type="tel" placeholder="Telefon raqamingiz (+998...)" />
+        <select id="orderType" class="select">
+          <option value="Choyxonada (Stol)">Choyxonada (Stol)</option>
+          <option value="Yetkazib berish (O‘qchi / Yaypan)">Yetkazib berish (O‘qchi / Yaypan)</option>
+          <option value="Olib ketish">Olib ketish</option>
+        </select>
+        <input id="orderNote" class="input" type="text" placeholder="Izoh (masalan: ko‘k choy, kam tuz)" />
+        <button class="btn btn-primary" style="width:100%" onclick="submitOrder()">Buyurtma berish</button>
       </div>
     </div>
 
-    <!-- MIJOZ BUYURTMALARI -->
-    <div id="view-orders" style="display:none;">
-      <div class="section-heading" style="font-size:16px;">Mening buyurtmalarim</div>
-      <div id="orders-list"></div>
+    <!-- BUYURTMALAR -->
+    <div id="tab-orders" class="section">
+      <div class="card-box glass">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div class="card-title" style="margin:0">So‘nggi buyurtmalar</div>
+          <button class="btn" onclick="loadOrders()">Yangilash</button>
+        </div>
+        <div id="ordersList"></div>
+      </div>
     </div>
 
-    <!-- ADMIN PANEL (FAQAT BIRINCHI ADMIN UCHUN) -->
-    <div id="view-admin" style="display:none;">
-      <div class="card">
-        <div class="eats-meta" id="admin-owner-label">Birinchi Admin aniqlanmoqda...</div>
+    <!-- ADMIN PANEL (FAQAT ADMINLAR UCHUN) -->
+    <div id="tab-admin" class="section">
+      <div id="adminLockBox" class="card-box glass">
+        <div class="card-title">Admin kirish paneli</div>
+        <p class="muted" style="margin-bottom:12px;">
+          Bu bo‘lim faqat choyxona administratorlari uchun. Telegram ID avtomatik tekshiriladi yoki Admin PIN kodni kiriting.
+        </p>
+        <input id="adminPinInput" class="input" type="password" placeholder="Admin PIN kod (standart: 2026)" />
+        <button class="btn btn-primary" style="width:100%" onclick="unlockAdmin()">Admin panelni ochish</button>
       </div>
 
-      <div class="kpi-grid">
-        <div class="kpi">
-          <div class="lbl">Buyurtmalar</div>
-          <div class="val" id="kpi-orders">0</div>
-        </div>
-        <div class="kpi">
-          <div class="lbl">Tushum</div>
-          <div class="val" id="kpi-revenue">0 so‘m</div>
-        </div>
-        <div class="kpi">
-          <div class="lbl">Tannarx</div>
-          <div class="val" id="kpi-cogs">0 so‘m</div>
-        </div>
-        <div class="kpi">
-          <div class="lbl">Sof foyda</div>
-          <div class="val" id="kpi-profit">0 so‘m</div>
-        </div>
-      </div>
+      <div id="adminPanelBox" style="display:none;">
+        <div class="card-box glass">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <div>
+              <div class="card-title" style="margin:0">Boshqaruv markazi</div>
+              <div id="adminIdentity" class="muted">Admin faol</div>
+            </div>
+            <button class="btn btn-danger" onclick="lockAdmin()">Chiqish</button>
+          </div>
 
-      <div class="card">
-        <div class="section-heading" style="font-size:15px;">Taom / Ichimlik qo‘shish (Rasm bilan)</div>
-        <div class="field">
-          <label>Nomi</label>
-          <input id="new-dish-name" type="text" placeholder="Masalan: Qora Choy yoki Qozon Kabob" />
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">Jami buyurtmalar</div>
+              <div id="kpiTotalOrders" class="kpi-val">0</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Umumiy tushum</div>
+              <div id="kpiRevenue" class="kpi-val">0 so‘m</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Menyu taomlari</div>
+              <div id="kpiDishesCount" class="kpi-val">0</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Server holati</div>
+              <div id="kpiServer" class="kpi-val">Tekshirilmoqda</div>
+            </div>
+          </div>
         </div>
-        <div class="field">
-          <label>Kategoriya</label>
-          <select id="new-dish-category">
-            <option value="Qishki issiq">Qishki issiq</option>
-            <option value="Issiq taomlar">Issiq taomlar</option>
-            <option value="Shashlik & Kabob">Shashlik & Kabob</option>
-            <option value="Choy & Ichimliklar">Choy & Ichimliklar</option>
-            <option value="Salat & Non">Salat & Non</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Narx (so‘m)</label>
-          <input id="new-dish-price" type="number" min="1000" step="500" placeholder="25000" />
-        </div>
-        <div class="field">
-          <label>Tannarx (so‘m)</label>
-          <input id="new-dish-cost" type="number" min="0" step="500" placeholder="14000" />
-        </div>
-        <div class="field">
-          <label>Vazni / Hajmi • Tayyorlanish vaqti</label>
-          <input id="new-dish-meta" type="text" placeholder="800 ml • 5 daq" />
-        </div>
-        <div class="field">
-          <label>Rasm tanlash</label>
-          <input id="new-dish-file" type="file" accept="image/*" />
-          <img id="new-dish-preview" class="preview-thumb" alt="Rasm ko‘rinishi" />
-        </div>
-        <button class="btn btn-primary" id="add-dish-btn" style="width:100%;" type="button">+ Menyuga qo‘shish</button>
-      </div>
 
-      <div class="card">
-        <div class="section-heading" style="font-size:15px;">Buyurtmalar holati</div>
-        <div id="admin-orders-list"></div>
-      </div>
+        <div class="card-box glass">
+          <div class="card-title">Yangi taom qo‘shish</div>
+          <input id="newDishName" class="input" type="text" placeholder="Taom nomi (masalan: Qozon kabob)" />
+          <input id="newDishCat" class="input" type="text" placeholder="Bo‘lim (masalan: Kaboblar, Oshlar, Choylar)" />
+          <input id="newDishPrice" class="input" type="number" placeholder="Narxi (so‘mda, masalan: 55000)" />
+          <input id="newDishDesc" class="input" type="text" placeholder="Qisqa tavsifi" />
+          <button class="btn btn-primary" style="width:100%" onclick="addNewDish()">Menyuga qo‘shish</button>
+        </div>
 
-      <div class="card">
-        <div class="section-heading" style="font-size:15px;">Menyu boshqaruvi</div>
-        <div id="admin-dishes-list"></div>
+        <div class="card-box glass">
+          <div class="card-title">Admin buyurtmalar nazorati</div>
+          <div id="adminOrdersList"></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- PORSIYA VA QO'SHIMCHA TANLASH MODALI -->
-  <div class="modal-backdrop" id="dish-modal">
-    <div class="modal-sheet" id="dish-modal-content"></div>
-  </div>
-
-  <!-- PASTKI DOIMIY BUYURTMA PANELI -->
-  <div class="bottom-dock">
-    <div class="delivery-strip">Yetkazish: <span>O’qchi • Yaypan • Qo‘qon</span> • Min. buyurtma: <span>25 000 so‘m</span></div>
-    <button class="order-action-btn" id="main-bottom-btn" type="button">
-      <span id="bottom-btn-label">Buyurtma berish</span>
-      <span id="bottom-btn-price">0 so‘m</span>
-    </button>
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <div>
+        <div class="muted">Jami summa</div>
+        <div id="bottomTotal" style="font-size:16px; font-weight:700;">0 so‘m</div>
+      </div>
+      <button class="btn btn-primary" onclick="switchTab('cart')">Savatni ko‘rish</button>
+    </div>
   </div>
 
   <script>
-    // Backend API ulanish manzili (Telegram xabar yuborish va baza uchun)
-    const API_BASE_URL = "";
+    const BACKEND_URL = "https://oqsuv-choyxonasi-app.onrender.com";
+    const ADMIN_PIN = "2026";
+    // Ixtiyoriy: Telegram raqamli ID laringizni shu yerga yozsangiz avtomatik admin bo'lib ochiladi
+    const ALLOWED_ADMIN_IDS = [];
 
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    let currentTgUser = null;
     if (tg) {
       tg.ready();
       tg.expand();
-      currentTgUser = (tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
-      if (currentTgUser && currentTgUser.first_name) {
-        document.getElementById("user-greeting").textContent = `20–35 daq • ${currentTgUser.first_name}`;
-      }
-      if (tg.colorScheme === "light") {
-        document.body.classList.add("light");
-      }
     }
 
-    const KEY_FIRST_ADMIN = "oqsuv_first_admin_id_v1";
-    const actorId = currentTgUser && currentTgUser.id ? String(currentTgUser.id) : "BROWSER_GUEST";
-    let firstAdminId = localStorage.getItem(KEY_FIRST_ADMIN);
-    if (!firstAdminId && currentTgUser && currentTgUser.id) {
-      firstAdminId = String(currentTgUser.id);
-      localStorage.setItem(KEY_FIRST_ADMIN, firstAdminId);
-    }
-    const isAdmin = Boolean(firstAdminId && actorId === firstAdminId);
-    if (isAdmin) {
-      document.getElementById("admin-tab-btn").style.display = "inline-block";
-      document.getElementById("admin-owner-label").textContent = `Birinchi Admin ID: ${firstAdminId}`;
-    }
-
-    const CATEGORIES = ["Barchasi", "Qishki issiq", "Issiq taomlar", "Shashlik & Kabob", "Choy & Ichimliklar", "Salat & Non"];
-    const STATUS_LABELS = {
-      NEW: "Yangi",
-      ACCEPTED: "Qabul qilindi",
-      PREPARING: "Tayyorlanmoqda",
-      READY: "Tayyor bo‘ldi",
-      ON_THE_WAY: "Yo‘lda",
-      DELIVERED: "Yetkazildi",
-      CANCELLED: "Bekor qilindi",
-      REJECTED: "Rad etildi"
+    window.OQsuvApp = {
+      url: BACKEND_URL,
+      async health() {
+        const r = await fetch(`${BACKEND_URL}/`);
+        return await r.json();
+      },
+      async get(path = "/") {
+        const r = await fetch(`${BACKEND_URL}${path}`);
+        return await r.json();
+      },
+      async post(path, data = {}) {
+        const r = await fetch(`${BACKEND_URL}${path}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        return await r.json();
+      }
     };
 
-    const DEFAULT_DISHES = [
-      {
-        id: "osh-oqsuv",
-        category: "Qishki issiq",
-        name: "Oqsuv Choyxona Oshi",
-        weight: "350 g",
-        prepTime: "15 daq",
-        desc: "Qishki qozonda damlangan issiq osh, bedana tuxumi va qazi bilan.",
-        image: "",
-        basePrice: 36000,
-        unitCost: 22000,
-        portions: [
-          { label: "0.7 pors", addPrice: 0 },
-          { label: "1 pors", addPrice: 10000 },
-          { label: "1.5 pors", addPrice: 22000 }
-        ],
-        extras: [
-          { label: "Qazi (+12 000)", price: 12000 },
-          { label: "Tuxum (+4 000)", price: 4000 }
-        ]
-      },
-      {
-        id: "choy-qishki",
-        category: "Choy & Ichimliklar",
-        name: "Qishki Choynakli Choy",
-        weight: "800 ml",
-        prepTime: "5 daq",
-        desc: "Issiq choynakda limon, zanjabil va yalpiz bilan damlangan choy.",
-        image: "",
-        basePrice: 14000,
-        unitCost: 5500,
-        portions: [
-          { label: "0.8 L", addPrice: 0 },
-          { label: "1.2 L", addPrice: 5000 }
-        ],
-        extras: [
-          { label: "Limon (+4 000)", price: 4000 },
-          { label: "Asal (+6 000)", price: 6000 }
-        ]
-      },
-      {
-        id: "shashlik-qozi",
-        category: "Shashlik & Kabob",
-        name: "Qo‘y Go‘shti Shashlik",
-        weight: "180 g",
-        prepTime: "20 daq",
-        desc: "Cho‘g‘da pishirilgan sarxil qo‘y go‘shti va piyoz sirkasi bilan.",
-        image: "",
-        basePrice: 26000,
-        unitCost: 16000,
-        portions: [
-          { label: "1 six", addPrice: 0 },
-          { label: "2 six", addPrice: 24000 }
-        ],
-        extras: [{ label: "Piyoz (+3 000)", price: 3000 }]
-      },
-      {
-        id: "sho-rva-issiq",
-        category: "Qishki issiq",
-        name: "Qo‘y Go‘shtli Sho‘rva",
-        weight: "400 g",
-        prepTime: "15 daq",
-        desc: "Qishning sovuq kunlarida isituvchi quyuq sho‘rva va ko‘katlar.",
-        image: "",
-        basePrice: 28000,
-        unitCost: 16500,
-        portions: [
-          { label: "1 kosa", addPrice: 0 },
-          { label: "Katta", addPrice: 11000 }
-        ],
-        extras: [{ label: "Non (+5 000)", price: 5000 }]
-      }
+    let dishes = [
+      { id: 1, name: "O‘qchi Oshi", category: "Oshlar", price: 38000, desc: "Ziravorli, bedana tuxumli bayramona osh" },
+      { id: 2, name: "Jiz-Biz (Tova)", category: "Qovurmalar", price: 52000, desc: "Yangi go‘sht va piyoz bilan qovurilgan" },
+      { id: 3, name: "Qiyma Shashlik (2 dona)", category: "Kaboblar", price: 36000, desc: "Cho‘g‘da pishirilgan sharbatli kabob" },
+      { id: 4, name: "Ko‘k Choy (Choynak)", category: "Choylar", price: 10000, desc: "Xushbo‘y damlangan ko‘k choy" },
+      { id: 5, name: "Somsa (Qo‘y go‘shtli)", category: "Pishiriqlar", price: 14000, desc: "Tandirda qarsildoq pishirilgan" }
     ];
 
-    const KEY_DISHES = "oqsuv_eats_dishes_v1";
-    const KEY_CART = "oqsuv_eats_cart_v1";
-    const KEY_ORDERS = "oqsuv_eats_orders_v1";
-
-    let dishes = JSON.parse(localStorage.getItem(KEY_DISHES) || "null") || DEFAULT_DISHES;
-    let cart = JSON.parse(localStorage.getItem(KEY_CART) || "[]");
-    let orders = JSON.parse(localStorage.getItem(KEY_ORDERS) || "[]");
-
-    let activeCategory = "Barchasi";
-    let searchQuery = "";
-    let currentView = "menu";
-    let uploadedImageDataUrl = "";
-    let isSubmitting = false;
-
-    function formatUZS(n) {
-      return `${Number(n || 0).toLocaleString("uz-UZ").replace(/,/g, " ")} so‘m`;
-    }
+    let selectedCategory = "Barchasi";
+    let cart = {};
+    let orders = [];
+    let isAdminUnlocked = false;
 
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2400);
     }
 
-    function saveState() {
-      localStorage.setItem(KEY_DISHES, JSON.stringify(dishes));
-      localStorage.setItem(KEY_CART, JSON.stringify(cart));
-      localStorage.setItem(KEY_ORDERS, JSON.stringify(orders));
-      updateBottomBar();
-      updateAdminKPIs();
+    function formatSum(n) {
+      return Number(n || 0).toLocaleString("uz-UZ") + " so‘m";
     }
 
-    function getCartTotal() {
-      return cart.reduce((s, item) => s + item.unitPrice * item.qty, 0);
-    }
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".section").forEach(sec => {
+        sec.classList.toggle("active", sec.id === `tab-${tabName}`);
+      });
 
-    function updateBottomBar() {
-      const count = cart.reduce((s, item) => s + item.qty, 0);
-      const total = getCartTotal();
-      document.getElementById("cart-badge").textContent = count;
-      document.getElementById("bottom-btn-price").textContent = formatUZS(total);
-      const labelEl = document.getElementById("bottom-btn-label");
-      if (currentView === "checkout") {
-        labelEl.textContent = count > 0 ? "Buyurtmani tasdiqlash" : "Menyuga qaytish";
-      } else {
-        labelEl.textContent = count > 0 ? `Buyurtma berish (${count})` : "Buyurtma berish";
+      if (tabName === "cart") renderCart();
+      if (tabName === "orders") loadOrders();
+      if (tabName === "admin") {
+        checkAutoAdmin();
+        renderAdmin();
       }
     }
-
-    // Telegram foydalanuvchisiga xabar yuborish (backend API orqali)
-    async function notifyTelegramUser(orderId, statusCode, totalAmount) {
-      const statusText = STATUS_LABELS[statusCode] || statusCode;
-      const message =
-        `❄️ O’qchi Oqsuv Choyxonasi\n` +
-        `Buyurtma #${orderId}\n` +
-        `Holati: ${statusText}\n` +
-        `Summa: ${formatUZS(totalAmount)}`;
-
-      if (API_BASE_URL && currentTgUser && currentTgUser.id) {
-        try {
-          await fetch(`${API_BASE_URL}/api/v1/notifications/telegram`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              telegram_id: currentTgUser.id,
-              order_id: orderId,
-              status: statusCode,
-              message
-            })
-          });
-        } catch (_) {}
-      }
-    }
-
-    function quickAddDish(dishId) {
-      const dish = dishes.find(d => d.id === dishId);
-      if (!dish) return;
-      const p0 = (dish.portions && dish.portions[0]) || { label: "Standart", addPrice: 0 };
-      const unitPrice = Number(dish.basePrice || 0) + Number(p0.addPrice || 0);
-      const key = `${dish.id}__${p0.label}__`;
-      const existing = cart.find(i => i.key === key);
-      if (existing) existing.qty += 1;
-      else {
-        cart.push({
-          key,
-          dishId: dish.id,
-          name: dish.name,
-          portion: p0.label,
-          extras: [],
-          unitPrice,
-          unitCost: Number(dish.unitCost || 0),
-          qty: 1
-        });
-      }
-      saveState();
-      showToast(`+ ${dish.name}`);
-    }
-
-    function openDishModal(dishId) {
-      const dish = dishes.find(d => d.id === dishId);
-      if (!dish) return;
-      let pIdx = 0;
-      const eSet = new Set();
-      const modal = document.getElementById("dish-modal");
-      const box = document.getElementById("dish-modal-content");
-
-      function renderSheet() {
-        const portions = dish.portions && dish.portions.length ? dish.portions : [{ label: "Standart", addPrice: 0 }];
-        const extras = dish.extras || [];
-        const pAdd = Number(portions[pIdx] ? portions[pIdx].addPrice : 0);
-        const eAdd = Array.from(eSet).reduce((s, idx) => s + Number(extras[idx] ? extras[idx].price : 0), 0);
-        const finalPrice = Number(dish.basePrice || 0) + pAdd + eAdd;
-
-        box.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong style="font-size:17px;">${dish.name}</strong>
-            <button class="icon-btn" id="close-modal-btn" type="button">✕</button>
-          </div>
-          <div class="eats-meta" style="margin-bottom:8px;">${dish.weight || ""} • ${dish.prepTime || ""}</div>
-          <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">${dish.desc || ""}</p>
-
-          <div style="font-size:12.5px;font-weight:700;">Porsiya</div>
-          <div class="opt-row" id="modal-portions"></div>
-
-          ${extras.length ? `<div style="font-size:12.5px;font-weight:700;margin-top:12px;">Qo‘shimchalar</div><div class="opt-row" id="modal-extras"></div>` : ""}
-
-          <button class="order-action-btn" id="modal-add-btn" style="margin-top:16px;" type="button">
-            <span>Savatchaga qo‘shish</span>
-            <span>${formatUZS(finalPrice)}</span>
-          </button>
-        `;
-
-        box.querySelector("#close-modal-btn").onclick = () => { modal.style.display = "none"; };
-
-        const pRow = box.querySelector("#modal-portions");
-        portions.forEach((p, idx) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = `opt-chip ${idx === pIdx ? "active" : ""}`;
-          b.textContent = p.addPrice ? `${p.label} (+${Number(p.addPrice).toLocaleString("uz-UZ")})` : p.label;
-          b.onclick = () => { pIdx = idx; renderSheet(); };
-          pRow.appendChild(b);
-        });
-
-        if (extras.length) {
-          const eRow = box.querySelector("#modal-extras");
-          extras.forEach((ex, idx) => {
-            const b = document.createElement("button");
-            b.type = "button";
-            b.className = `opt-chip ${eSet.has(idx) ? "active" : ""}`;
-            b.textContent = ex.label;
-            b.onclick = () => {
-              if (eSet.has(idx)) eSet.delete(idx);
-              else eSet.add(idx);
-              renderSheet();
-            };
-            eRow.appendChild(b);
-          });
-        }
-
-        box.querySelector("#modal-add-btn").onclick = () => {
-          const chosenP = portions[pIdx];
-          const chosenE = Array.from(eSet).map(i => extras[i].label);
-          const key = `${dish.id}__${chosenP.label}__${chosenE.join(",")}`;
-          const existing = cart.find(item => item.key === key);
-          if (existing) existing.qty += 1;
-          else {
-            cart.push({
-              key,
-              dishId: dish.id,
-              name: dish.name,
-              portion: chosenP.label,
-              extras: chosenE,
-              unitPrice: finalPrice,
-              unitCost: Number(dish.unitCost || 0),
-              qty: 1
-            });
-          }
-          saveState();
-          modal.style.display = "none";
-          showToast(`${dish.name} savatchaga qo‘shildi`);
-        };
-      }
-
-      renderSheet();
-      modal.style.display = "flex";
-    }
-
-    document.getElementById("dish-modal").addEventListener("click", e => {
-      if (e.target.id === "dish-modal") e.target.style.display = "none";
-    });
 
     function renderCategories() {
-      const bar = document.getElementById("category-bar");
-      bar.innerHTML = "";
-      CATEGORIES.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `cat-tab ${cat === activeCategory ? "active" : ""}`;
-        btn.textContent = cat;
-        btn.onclick = () => {
-          activeCategory = cat;
-          document.getElementById("section-title").textContent =
-            cat === "Barchasi" ? "Qishki issiq taomlar" : cat;
-          renderCategories();
-          renderDishes();
-        };
-        bar.appendChild(btn);
-      });
+      const cats = ["Barchasi", ...new Set(dishes.map(d => d.category))];
+      const box = document.getElementById("categories");
+      box.innerHTML = cats.map(c => `
+        <button class="cat-chip ${c === selectedCategory ? "active" : ""}" onclick="selectCat('${c.replace(/'/g, "\\'")}')">
+          ${c}
+        </button>
+      `).join("");
+    }
+
+    function selectCat(cat) {
+      selectedCategory = cat;
+      renderCategories();
+      renderDishes();
     }
 
     function renderDishes() {
-      const grid = document.getElementById("dishes-grid");
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = dishes.filter(d => {
-        const cOk = activeCategory === "Barchasi" || d.category === activeCategory;
-        const sOk = !q || d.name.toLowerCase().includes(q) || (d.desc || "").toLowerCase().includes(q);
-        return cOk && sOk;
-      });
-
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="card" style="grid-column:1/-1;"><div class="eats-meta">Taom topilmadi.</div></div>`;
-        return;
-      }
-
-      grid.innerHTML = "";
-      filtered.forEach(dish => {
-        const card = document.createElement("div");
-        card.className = "eats-card";
-        const isWinter = dish.category === "Qishki issiq";
-
-        const mediaHtml = dish.image
-          ? `<img loading="lazy" src="${dish.image}" alt="${dish.name}" />`
-          : `<div class="img-placeholder"><span>🍽️</span><span>${dish.category}</span></div>`;
-
-        card.innerHTML = `
-          <div class="img-box" onclick="openDishModal('${dish.id}')">
-            ${mediaHtml}
-            ${isWinter ? `<span class="winter-tag-pill">❄️ ISSIQ</span>` : ""}
-            <button class="plus-btn" type="button" onclick="event.stopPropagation(); quickAddDish('${dish.id}')">+</button>
-          </div>
-          <div class="eats-price">${formatUZS(dish.basePrice)}</div>
-          <div class="eats-name">${dish.name}</div>
-          <div class="eats-meta">${dish.weight || ""} ${dish.prepTime ? "• " + dish.prepTime : ""}</div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function changeCartQty(key, delta) {
-      const idx = cart.findIndex(i => i.key === key);
-      if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      saveState();
-      renderCartItems();
-    }
-
-    function renderCartItems() {
-      const box = document.getElementById("cart-items-box");
-      if (!cart.length) {
-        box.innerHTML = `<div class="eats-meta">Savatcha bo‘sh. Menyudan mahsulot qo‘shing.</div>`;
-        return;
-      }
-      box.innerHTML = cart.map(item => `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
-          <div>
-            <div style="font-size:13.5px;font-weight:700;">${item.name} (${item.portion})</div>
-            ${item.extras.length ? `<div class="eats-meta">+ ${item.extras.join(", ")}</div>` : ""}
-            <div style="font-size:13px;font-weight:700;color:var(--accent);margin-top:2px;">${formatUZS(item.unitPrice * item.qty)}</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <button class="btn" type="button" onclick="changeCartQty('${item.key}', -1)">-</button>
-            <span style="min-width:18px;text-align:center;font-weight:700;">${item.qty}</span>
-            <button class="btn" type="button" onclick="changeCartQty('${item.key}', 1)">+</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function renderOrdersList() {
-      const list = document.getElementById("orders-list");
-      if (!orders.length) {
-        list.innerHTML = `<div class="card"><div class="eats-meta">Hali buyurtmalar yo‘q.</div></div>`;
-        return;
-      }
-      list.innerHTML = orders.map(o => `
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong>#${o.id}</strong>
-            <span class="badge">${STATUS_LABELS[o.status] || o.status}</span>
-          </div>
-          <div class="eats-meta" style="margin-top:4px;">${o.createdAt}</div>
-          <div style="margin-top:8px;font-weight:800;font-size:15px;">${formatUZS(o.total)}</div>
-        </div>
-      `).join("");
-    }
-
-    function updateAdminKPIs() {
-      const active = orders.filter(o => !["CANCELLED", "REJECTED"].includes(o.status));
-      const rev = active.reduce((s, o) => s + Number(o.total || 0), 0);
-      const cogs = active.reduce((s, o) => s + Number(o.cogs || 0), 0);
-      document.getElementById("kpi-orders").textContent = orders.length;
-      document.getElementById("kpi-revenue").textContent = formatUZS(rev);
-      document.getElementById("kpi-cogs").textContent = formatUZS(cogs);
-      document.getElementById("kpi-profit").textContent = formatUZS(rev - cogs);
-    }
-
-    function renderAdminSection() {
-      if (!isAdmin) return;
-      updateAdminKPIs();
-
-      const aOrders = document.getElementById("admin-orders-list");
-      if (!orders.length) {
-        aOrders.innerHTML = `<div class="eats-meta">Buyurtmalar hali yo‘q.</div>`;
-      } else {
-        aOrders.innerHTML = orders.map((o, idx) => `
-          <div style="padding:10px 0;border-bottom:1px solid var(--border);">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong>#${o.id}</strong>
-              <span class="badge">${STATUS_LABELS[o.status] || o.status}</span>
-            </div>
-            <div class="eats-meta">${o.phone || ""} • ${formatUZS(o.total)}</div>
-            <div class="field" style="margin-top:8px;margin-bottom:0;">
-              <select onchange="changeOrderStatus(${idx}, this.value)">
-                ${Object.entries(STATUS_LABELS).map(([code, lbl]) =>
-                  `<option value="${code}" ${o.status === code ? "selected" : ""}>${lbl}</option>`
-                ).join("")}
-              </select>
-            </div>
-          </div>
-        `).join("");
-      }
-
-      const aDishes = document.getElementById("admin-dishes-list");
-      aDishes.innerHTML = dishes.map((d, idx) => `
-        <div style="padding:10px 0;border-bottom:1px solid var(--border);">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      const list = dishes.filter(d => selectedCategory === "Barchasi" || d.category === selectedCategory);
+      const box = document.getElementById("dishesList");
+      box.innerHTML = list.map(d => {
+        const qty = cart[d.id] || 0;
+        return `
+          <div class="dish-card glass">
             <div>
-              <strong>${d.name}</strong>
-              <div class="eats-meta">${d.category} • ${d.image ? "Rasm bor" : "Rasm yo‘q"}</div>
+              <div class="dish-name">${d.name}</div>
+              <div class="dish-desc">${d.desc || d.category}</div>
+              <div class="dish-price">${formatSum(d.price)}</div>
             </div>
-            <button class="btn btn-danger" type="button" onclick="removeDish(${idx})">O‘chirish</button>
+            <div class="qty-box">
+              ${qty > 0 ? `<button class="btn" onclick="changeQty(${d.id}, -1)">-</button>` : ""}
+              ${qty > 0 ? `<span style="font-weight:700; min-width:18px; text-align:center;">${qty}</span>` : ""}
+              <button class="btn btn-primary" onclick="changeQty(${d.id}, 1)">+ Qo‘shish</button>
+            </div>
           </div>
-          <div class="field" style="margin-top:8px;margin-bottom:0;">
-            <input type="number" value="${d.basePrice}" step="500" onchange="editDishPrice(${idx}, this.value)" />
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
+      updateTotals();
     }
 
-    async function changeOrderStatus(idx, newStatus) {
-      if (!isAdmin || !orders[idx]) return;
-      orders[idx].status = newStatus;
-      saveState();
-      renderAdminSection();
-      showToast(`Holat: ${STATUS_LABELS[newStatus] || newStatus}`);
-      await notifyTelegramUser(orders[idx].id, newStatus, orders[idx].total);
-    }
-
-    function editDishPrice(idx, val) {
-      if (!isAdmin || !dishes[idx]) return;
-      const num = Number(val);
-      if (num > 0) {
-        dishes[idx].basePrice = num;
-        saveState();
-        renderDishes();
-        showToast("Narx yangilandi");
-      }
-    }
-
-    function removeDish(idx) {
-      if (!isAdmin || !dishes[idx]) return;
-      dishes.splice(idx, 1);
-      saveState();
+    function changeQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
       renderDishes();
-      renderAdminSection();
-      showToast("O‘chirildi");
+      renderCart();
     }
 
-    document.getElementById("new-dish-file").addEventListener("change", e => {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const maxW = 700;
-          const scale = img.width > maxW ? maxW / img.width : 1;
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          uploadedImageDataUrl = canvas.toDataURL("image/webp", 0.75);
-          const prev = document.getElementById("new-dish-preview");
-          prev.src = uploadedImageDataUrl;
-          prev.style.display = "block";
-        };
-        img.src = ev.target.result;
+    function getCartTotal() {
+      return Object.entries(cart).reduce((sum, [id, qty]) => {
+        const dish = dishes.find(d => d.id === Number(id));
+        return sum + (dish ? dish.price * qty : 0);
+      }, 0);
+    }
+
+    function updateTotals() {
+      const totalQty = Object.values(cart).reduce((a, b) => a + b, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+      document.getElementById("bottomTotal").textContent = formatSum(getCartTotal());
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cartItems");
+      const entries = Object.entries(cart);
+      if (!entries.length) {
+        box.innerHTML = `<div class="muted">Savat hozircha bo‘sh. Menyudan taom tanlang.</div>`;
+        return;
+      }
+      box.innerHTML = entries.map(([id, qty]) => {
+        const dish = dishes.find(d => d.id === Number(id));
+        if (!dish) return "";
+        return `
+          <div class="order-item">
+            <div class="order-top">
+              <span>${dish.name} × ${qty}</span>
+              <span>${formatSum(dish.price * qty)}</span>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button class="btn" onclick="changeQty(${dish.id}, -1)">-</button>
+              <button class="btn" onclick="changeQty(${dish.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function submitOrder() {
+      const entries = Object.entries(cart);
+      if (!entries.length) {
+        showToast("Avval savatga taom qo‘shing");
+        return;
+      }
+
+      const name = document.getElementById("customerName").value.trim() || "Mehmon";
+      const phone = document.getElementById("customerPhone").value.trim() || "Ko‘rsatilmagan";
+      const orderType = document.getElementById("orderType").value;
+      const note = document.getElementById("orderNote").value.trim();
+
+      const items = entries.map(([id, qty]) => {
+        const dish = dishes.find(d => d.id === Number(id));
+        return { id: dish.id, name: dish.name, price: dish.price, qty };
+      });
+
+      const payload = {
+        customer_name: name,
+        phone,
+        order_type: orderType,
+        note,
+        items,
+        total: getCartTotal(),
+        status: "Yangi"
       };
-      reader.readAsDataURL(f);
-    });
-
-    document.getElementById("add-dish-btn").onclick = () => {
-      if (!isAdmin) return;
-      const name = document.getElementById("new-dish-name").value.trim();
-      const category = document.getElementById("new-dish-category").value;
-      const basePrice = Number(document.getElementById("new-dish-price").value);
-      const unitCost = Number(document.getElementById("new-dish-cost").value || 0);
-      const metaRaw = document.getElementById("new-dish-meta").value.trim();
-      if (!name || !basePrice || basePrice <= 0) {
-        showToast("Nom va narxni kiriting");
-        return;
-      }
-      const [wPart, pPart] = metaRaw.split("•").map(s => (s || "").trim());
-      dishes.unshift({
-        id: `d-${Date.now()}`,
-        category,
-        name,
-        weight: wPart || "1 pors",
-        prepTime: pPart || "10 daq",
-        desc: `${name} — O’qchi Oqsuv Choyxonasi`,
-        image: uploadedImageDataUrl || "",
-        basePrice,
-        unitCost,
-        portions: [{ label: "Standart", addPrice: 0 }],
-        extras: []
-      });
-      uploadedImageDataUrl = "";
-      document.getElementById("new-dish-name").value = "";
-      document.getElementById("new-dish-price").value = "";
-      document.getElementById("new-dish-cost").value = "";
-      document.getElementById("new-dish-meta").value = "";
-      document.getElementById("new-dish-file").value = "";
-      document.getElementById("new-dish-preview").style.display = "none";
-      saveState();
-      renderDishes();
-      renderAdminSection();
-      showToast("Menyuga qo‘shildi");
-    };
-
-    function switchView(view) {
-      if (view === "admin" && !isAdmin) {
-        showToast("Admin panel faqat birinchi admin uchun");
-        return;
-      }
-      currentView = view;
-      ["menu", "checkout", "orders", "admin"].forEach(v => {
-        document.getElementById(`view-${v}`).style.display = v === view ? "block" : "none";
-      });
-      document.querySelectorAll(".topbar-left .nav-pill").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.view === view);
-      });
-      if (view === "checkout") renderCartItems();
-      if (view === "orders") renderOrdersList();
-      if (view === "admin") renderAdminSection();
-      updateBottomBar();
-    }
-
-    document.querySelectorAll(".topbar-left .nav-pill").forEach(btn => {
-      btn.onclick = () => switchView(btn.dataset.view);
-    });
-
-    document.getElementById("theme-toggle").onclick = () => {
-      document.body.classList.toggle("light");
-    };
-
-    document.getElementById("search-input").oninput = e => {
-      searchQuery = e.target.value;
-      renderDishes();
-    };
-
-    async function submitOrderNow() {
-      if (isSubmitting) return;
-      if (!cart.length) {
-        showToast("Avval menyudan taom qo‘shing");
-        switchView("menu");
-        return;
-      }
-      const phone = document.getElementById("customer-phone").value.trim();
-      const address = document.getElementById("customer-address").value.trim();
-      if (!phone) {
-        showToast("Telefon raqamini kiriting");
-        return;
-      }
-
-      isSubmitting = true;
-      const btn = document.getElementById("main-bottom-btn");
-      btn.disabled = true;
-
-      const total = getCartTotal();
-      const cogs = cart.reduce((s, i) => s + Number(i.unitCost || 0) * i.qty, 0);
-      const orderId = `OQ-${Date.now().toString().slice(-5)}`;
 
       try {
-        if (API_BASE_URL) {
-          const res = await fetch(`${API_BASE_URL}/api/v1/orders`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Idempotency-Key": `${orderId}-${Date.now()}`
-            },
-            body: JSON.stringify({
-              init_data: tg ? tg.initData : "",
-              telegram_id: currentTgUser ? currentTgUser.id : null,
-              phone,
-              address,
-              delivery_type: document.getElementById("delivery-type").value,
-              payment_method: document.getElementById("payment-method").value,
-              note: document.getElementById("order-note").value.trim(),
-              items: cart
-            })
-          });
-          if (!res.ok) throw new Error("API error");
+        await window.OQsuvApp.post("/api/orders", payload);
+      } catch (e) {
+        orders.unshift({ id: Date.now(), payload });
+      }
+
+      cart = {};
+      document.getElementById("orderNote").value = "";
+      renderDishes();
+      renderCart();
+      showToast("Buyurtma qabul qilindi!");
+      switchTab("orders");
+      await loadOrders();
+    }
+
+    async function loadOrders() {
+      try {
+        const res = await window.OQsuvApp.get("/api/orders");
+        if (res && Array.isArray(res.orders)) {
+          orders = res.orders;
         }
-
-        orders.unshift({
-          id: orderId,
-          status: "NEW",
-          total,
-          cogs,
-          phone,
-          createdAt: new Date().toLocaleString("uz-UZ")
-        });
-
-        cart = [];
-        saveState();
-        showToast(`Buyurtma #${orderId} qabul qilindi!`);
-        await notifyTelegramUser(orderId, "NEW", total);
-        switchView("orders");
-      } catch (_) {
-        showToast("Buyurtma yuborishda xatolik");
-      } finally {
-        isSubmitting = false;
-        btn.disabled = false;
-        updateBottomBar();
+      } catch (e) {
+        // Mahalliy holat saqlanadi
       }
-    }
 
-    document.getElementById("main-bottom-btn").onclick = () => {
-      if (currentView !== "checkout") {
-        switchView("checkout");
+      const box = document.getElementById("ordersList");
+      if (!orders.length) {
+        box.innerHTML = `<div class="muted">Hozircha buyurtmalar yo‘q.</div>`;
       } else {
-        submitOrderNow();
+        box.innerHTML = orders.map(o => {
+          const p = o.payload || o;
+          return `
+            <div class="order-item">
+              <div class="order-top">
+                <span>#${o.id} • ${p.customer_name || "Mehmon"}</span>
+                <span>${formatSum(p.total)}</span>
+              </div>
+              <div class="muted">${p.order_type || ""} • ${p.status || "Yangi"}</div>
+              ${p.note ? `<div class="muted" style="margin-top:4px;">Izoh: ${p.note}</div>` : ""}
+            </div>
+          `;
+        }).join("");
       }
-    };
 
-    renderCategories();
-    renderDishes();
-    updateBottomBar();
-    updateAdminKPIs();
-      const BACKEND_URL = "https://oqsuv-choyxonasi-app.onrender.com";
-
-  window.OQsuvApp = {
-    url: BACKEND_URL,
-    async health() {
-      const r = await fetch(`${BACKEND_URL}/`);
-      return await r.json();
-    },
-    async post(path, data = {}) {
-      const r = await fetch(`${BACKEND_URL}${path}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      });
-      return await r.json();
-    },
-    async get(path = "/") {
-      const r = await fetch(`${BACKEND_URL}${path}`);
-      return await r.json();
+      if (isAdminUnlocked) renderAdmin();
     }
-  };
 
-  window.OQsuvApp.health().catch(() => {});.
+    function checkAutoAdmin() {
+      const tgUser = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+      if (tgUser && ALLOWED_ADMIN_IDS.includes(tgUser.id)) {
+        isAdminUnlocked = true;
+        document.getElementById("adminIdentity").textContent = `Admin: ${tgUser.first_name || ""} (ID: ${tgUser.id})`;
+      }
+      document.getElementById("adminLockBox").style.display = isAdminUnlocked ? "none" : "block";
+      document.getElementById("adminPanelBox").style.display = isAdminUnlocked ? "block" : "none";
+    }
+
+    function unlockAdmin() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin === ADMIN_PIN) {
+        isAdminUnlocked = true;
+        document.getElementById("adminPinInput").value = "";
+        checkAutoAdmin();
+        renderAdmin();
+        showToast("Admin panel ochildi");
+      } else {
+        showToast("PIN kod noto‘g‘ri");
+      }
+    }
+
+    function lockAdmin() {
+      isAdminUnlocked = false;
+      checkAutoAdmin();
+    }
+
+    function addNewDish() {
+      const name = document.getElementById("newDishName").value.trim();
+      const category = document.getElementById("newDishCat").value.trim() || "Boshqa";
+      const price = Number(document.getElementById("newDishPrice").value);
+      const desc = document.getElementById("newDishDesc").value.trim();
+
+      if (!name || !price) {
+        showToast("Taom nomi va narxini kiriting");
+        return;
+      }
+
+      dishes.push({
+        id: Date.now(),
+        name,
+        category,
+        price,
+        desc
+      });
+
+      document.getElementById("newDishName").value = "";
+      document.getElementById("newDishPrice").value = "";
+      document.getElementById("newDishDesc").value = "";
+
+      renderCategories();
+      renderDishes();
+      renderAdmin();
+      showToast("Yangi taom qo‘shildi");
+    }
+
+    function renderAdmin() {
+      if (!isAdminUnlocked) return;
+      const revenue = orders.reduce((acc, o) => acc + Number((o.payload && o.payload.total) || o.total || 0), 0);
+      document.getElementById("kpiTotalOrders").textContent = orders.length;
+      document.getElementById("kpiRevenue").textContent = formatSum(revenue);
+      document.getElementById("kpiDishesCount").textContent = dishes.length;
+
+      const adminOrdersBox = document.getElementById("adminOrdersList");
+      if (!orders.length) {
+        adminOrdersBox.innerHTML = `<div class="muted">Buyurtmalar hozircha mavjud emas.</div>`;
+        return;
+      }
+      adminOrdersBox.innerHTML = orders.map(o => {
+        const p = o.payload || o;
+        return `
+          <div class="order-item">
+            <div class="order-top">
+              <span>Buyurtma #${o.id}</span>
+              <span>${formatSum(p.total)}</span>
+            </div>
+            <div class="muted">Mijoz: ${p.customer_name || "Mehmon"} (${p.phone || "-"})</div>
+            <div class="muted">Turi: ${p.order_type || "-"}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function initApp() {
+      renderCategories();
+      renderDishes();
+      updateTotals();
+      checkAutoAdmin();
+
+      try {
+        await window.OQsuvApp.health();
+        document.getElementById("statusDot").classList.add("online");
+        document.getElementById("statusText").textContent = "Online";
+        document.getElementById("kpiServer").textContent = "Online";
+        await loadOrders();
+      } catch (e) {
+        document.getElementById("statusText").textContent = "Kutish rejimi";
+        document.getElementById("kpiServer").textContent = "Kutish";
+      }
+    }
+
+    initApp();
   </script>
 </body>
 </html>

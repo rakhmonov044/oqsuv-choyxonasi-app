@@ -71,7 +71,7 @@
     }
 
     .hero-banner {
-      height: 132px;
+      height: 126px;
       background-size: cover;
       background-position: center;
       position: relative;
@@ -84,7 +84,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(12,13,16,0.9) 100%);
+      background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(12,13,16,0.92) 100%);
     }
 
     .hero-brand-row {
@@ -97,8 +97,8 @@
     }
 
     .logo-box {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 16px;
       background: #1b1d23;
       border: 1.5px solid rgba(252, 224, 0, 0.55);
@@ -109,7 +109,7 @@
       flex-shrink: 0;
       font-weight: 800;
       color: var(--accent);
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .logo-box img {
@@ -131,7 +131,7 @@
     }
 
     .hero-meta {
-      padding: 12px 14px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -186,6 +186,11 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      display: none;
+    }
+
+    .nav-btn.visible {
+      display: inline-block;
     }
 
     .nav-btn.active {
@@ -285,7 +290,6 @@
     .food-price {
       font-size: 14px;
       font-weight: 800;
-      color: var(--text);
     }
 
     .food-name {
@@ -399,6 +403,18 @@
       border-color: rgba(34, 197, 94, 0.55);
     }
 
+    .code-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: rgba(252, 224, 0, 0.14);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 2px;
+    }
+
     .item-row {
       background: var(--surface-2);
       border: 1px solid var(--line);
@@ -463,6 +479,11 @@
       border-top: 1px solid var(--line);
       padding: 10px 14px 14px;
       z-index: 50;
+      display: none;
+    }
+
+    .bottom-bar.visible {
+      display: block;
     }
 
     .bottom-inner {
@@ -540,7 +561,7 @@
           <div id="brandLogoBox" class="logo-box">OQSUV</div>
           <div>
             <div class="hero-title">O‘qchi Oqsuv Choyxonasi</div>
-            <div class="hero-sub">6 ta stol • 8 ta xona • Taom va ichimliklar</div>
+            <div id="roleSubtitle" class="hero-sub">6 ta stol • 8 ta xona • Milliy taom va ichimliklar</div>
           </div>
         </div>
       </div>
@@ -551,20 +572,22 @@
     </div>
 
     <div id="mainNav" class="nav-scroll">
-      <button class="nav-btn active" data-tab="menu" onclick="switchTab('menu')">Menyu</button>
-      <button class="nav-btn" data-tab="cart" onclick="switchTab('cart')">Savat (<span id="cartCount">0</span>)</button>
-      <button class="nav-btn" data-tab="waiter" onclick="switchTab('waiter')">Ofitsiant / Kassa</button>
-      <button class="nav-btn" data-tab="orders" onclick="switchTab('orders')">Buyurtmalar</button>
-      <button id="adminNavBtn" class="nav-btn" data-tab="admin" onclick="switchTab('admin')" style="display:none;">Admin</button>
+      <button id="nav-menu" class="nav-btn" data-tab="menu" onclick="switchTab('menu')">Menyu</button>
+      <button id="nav-cart" class="nav-btn" data-tab="cart" onclick="switchTab('cart')">Savat (<span id="cartCount">0</span>)</button>
+      <button id="nav-live-room" class="nav-btn" data-tab="live-room" onclick="switchTab('live-room')">Xona hisobi (Kod)</button>
+      <button id="nav-orders" class="nav-btn" data-tab="orders" onclick="switchTab('orders')">Buyurtmalar</button>
+      <button id="nav-waiter" class="nav-btn" data-tab="waiter" onclick="switchTab('waiter')">Ofitsiant</button>
+      <button id="nav-cashier" class="nav-btn" data-tab="cashier" onclick="switchTab('cashier')">Kassa</button>
+      <button id="nav-admin" class="nav-btn" data-tab="admin" onclick="switchTab('admin')">Admin</button>
     </div>
 
-    <!-- 1. MENYU -->
-    <div id="tab-menu" class="section active">
+    <!-- MIJOZ: MENYU -->
+    <div id="tab-menu" class="section">
       <div id="categoryRow" class="cat-row"></div>
       <div id="menuGrid" class="menu-grid"></div>
     </div>
 
-    <!-- 2. SAVAT -->
+    <!-- MIJOZ: SAVAT -->
     <div id="tab-cart" class="section">
       <div class="box">
         <div class="box-title">Savatdagi taom va ichimliklar</div>
@@ -572,170 +595,227 @@
       </div>
 
       <div class="box">
-        <div class="box-title">Buyurtmani rasmiylashtirish</div>
+        <div class="box-title">Buyurtma berish</div>
         <input id="custName" class="input" type="text" placeholder="Ismingiz" />
         <input id="custPhone" class="input" type="tel" placeholder="Telefon (+998...)" />
         <select id="custType" class="select">
           <option value="Yetkazib berish (O‘qchi / Yaypan)">Yetkazib berish (O‘qchi / Yaypan)</option>
-          <option value="Choyxonada (Stol)">Choyxonada (Stol)</option>
-          <option value="Xonada">Xonada</option>
           <option value="Olib ketish">Olib ketish</option>
         </select>
         <input id="custNote" class="input" type="text" placeholder="Izoh (masalan: limonli choy)" />
         <button id="submitOrderBtn" class="btn btn-yellow" style="width:100%; padding:12px;" onclick="submitCustomerOrder()">
-          Buyurtmani yuborish
+          Buyurtma berish
         </button>
       </div>
     </div>
 
-    <!-- 3. OFITSIANT VA KASSA -->
-    <div id="tab-waiter" class="section">
+    <!-- MIJOZ: XONA HISOBINI 4 XONALI KOD BILAN ONLAYN KO'RISH -->
+    <div id="tab-live-room" class="section">
       <div class="box">
-        <div class="row-between" style="margin-bottom:8px;">
-          <div class="box-title" style="margin:0;">Zalda stollar (6 ta) va Xonalar (8 ta)</div>
-          <span id="roleBadge" class="pill">Rol: Mehmon</span>
-        </div>
+        <div class="box-title">Xona hisobini onlayn ko‘rish</div>
         <p class="muted" style="margin-bottom:10px;">
-          Stol yoki xonani tanlang, nima olib kirilayotganini yozing va menyudan taom/ichimlik qo‘shib hisobga kiriting.
+          Xonangizni tanlang va ofitsiant bergan 4 xonali kodni kiriting.
         </p>
-
-        <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Stollar (1–6)</div>
-        <div id="tablesGrid" class="places-grid"></div>
-
-        <div style="font-size:12px; font-weight:700; margin:10px 0 6px;">Xonalar (1–8 va qo‘shilganlari)</div>
-        <div id="roomsGrid" class="places-grid"></div>
-      </div>
-
-      <div class="box">
-        <div class="box-title">Tanlangan joy: <span id="selectedPlaceLabel" style="color:var(--accent);">Stol 1</span></div>
-        <select id="waiterDishSelect" class="select"></select>
-        <div class="row-between" style="gap:8px; margin-bottom:9px;">
-          <input id="waiterQty" class="input" type="number" min="1" value="1" style="margin:0; width:90px;" />
-          <input id="waiterNote" class="input" type="text" placeholder="Nima olib kirilyapti? (izoh)" style="margin:0; flex:1;" />
-        </div>
-        <button class="btn btn-yellow" style="width:100%; margin-bottom:12px;" onclick="addItemToPlace()">
-          + Xona / Stol hisobiga qo‘shish
-        </button>
-
-        <div id="placeItemsList"></div>
-
-        <div class="row-between" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--line);">
-          <div>
-            <div class="muted">Joriy hisob</div>
-            <div id="placeTotalText" style="font-size:16px; font-weight:800;">0 so‘m</div>
-          </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button class="btn" onclick="openReceiptForPlace()">Chek chiqarish</button>
-            <button id="closePlaceBtn" class="btn btn-green" onclick="closePlaceBill()">Hisobni yopish (Kassa)</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="box">
-        <div class="box-title">Yangi xona qo‘shish yoki nomini tahrirlash</div>
-        <input id="newRoomName" class="input" type="text" placeholder="Yangi xona nomi (masalan: Xona 9 / VIP)" />
-        <input id="newRoomInfo" class="input" type="text" placeholder="Tavsifi (masalan: 10 kishilik)" />
-        <button class="btn" style="width:100%; margin-bottom:10px;" onclick="addNewRoom()">+ Xona qo‘shish</button>
-
-        <select id="editRoomSelect" class="select" onchange="fillEditRoomInput()"></select>
-        <input id="editRoomNameInput" class="input" type="text" placeholder="Tanlangan xonaning yangi nomi" />
-        <button class="btn" style="width:100%;" onclick="saveEditedRoom()">Xona nomini saqlash</button>
+        <select id="guestRoomSelect" class="select"></select>
+        <input id="guestRoomCodeInput" class="input" type="text" maxlength="4" placeholder="4 xonali kod (masalan: 4821)" />
+        <button class="btn btn-yellow" style="width:100%;" onclick="checkGuestRoomLive()">Hisobni ko‘rish</button>
+        <div id="guestRoomResult" style="margin-top:12px;"></div>
       </div>
     </div>
 
-    <!-- 4. BUYURTMALAR -->
+    <!-- MIJOZ / ADMIN: BUYURTMALAR -->
     <div id="tab-orders" class="section">
       <div class="box">
         <div class="row-between" style="margin-bottom:10px;">
-          <div class="box-title" style="margin:0;">Buyurtmalar va yopilgan hisoblar</div>
-          <button class="btn" onclick="loadOrders()">Yangilash</button>
+          <div class="box-title" style="margin:0;">Buyurtmalar</div>
+          <button class="btn" onclick="syncFromBackend()">Yangilash</button>
         </div>
         <div id="ordersListBox"></div>
       </div>
     </div>
 
-    <!-- 5. ADMIN PANEL (FAQAT SIZGA VA TAYINLANGAN ADMINLARGA) -->
+    <!-- OFITSIANT PANELI (FAQAT TAYINLANGAN OFITSIANT / GLAVNIY ADMIN) -->
+    <div id="tab-waiter" class="section">
+      <div class="box">
+        <div class="row-between" style="margin-bottom:8px;">
+          <div class="box-title" style="margin:0;">Ofitsiant paneli (6 Stol • 8 Xona)</div>
+          <span id="waiterFeeInfo" class="pill">Kishi boshiga: 2 000 so‘m</span>
+        </div>
+        <div id="waiterMyStats" class="item-row" style="margin-bottom:10px;"></div>
+
+        <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Stollar (1–6)</div>
+        <div id="waiterTablesGrid" class="places-grid"></div>
+
+        <div style="font-size:12px; font-weight:700; margin:10px 0 6px;">Xonalar (1–8 va qo‘shilganlari)</div>
+        <div id="waiterRoomsGrid" class="places-grid"></div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">Joy: <span id="waiterSelectedLabel" style="color:var(--accent);">Stol 1</span></div>
+
+        <div class="row-between" style="gap:8px; margin-bottom:9px;">
+          <input id="waiterGuestsInput" class="input" type="number" min="0" placeholder="Mehmonlar soni (kishi)" style="margin:0; flex:1;" />
+          <button class="btn" onclick="savePlaceGuests()">Mehmon sonini saqlash</button>
+        </div>
+
+        <div class="row-between" style="margin-bottom:10px;">
+          <div>
+            <div class="muted">Mijoz ko‘rishi uchun 4 xonali kod</div>
+            <div id="waiterPlaceCode" class="code-badge" style="margin-top:4px;">----</div>
+          </div>
+          <button class="btn btn-yellow" onclick="rotatePlaceCode()">Yangi 4 xonali kod</button>
+        </div>
+
+        <select id="waiterDishSelect" class="select"></select>
+        <div class="row-between" style="gap:8px; margin-bottom:9px;">
+          <input id="waiterQtyInput" class="input" type="number" min="1" value="1" style="margin:0; width:85px;" />
+          <input id="waiterNoteInput" class="input" type="text" placeholder="Nima olib kirilyapti?" style="margin:0; flex:1;" />
+        </div>
+        <button class="btn btn-yellow" style="width:100%; margin-bottom:12px;" onclick="addWaiterItem()">
+          + Xona / Stol hisobiga kiritish
+        </button>
+
+        <div id="waiterItemsBox"></div>
+
+        <div class="row-between" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--line);">
+          <div>
+            <div class="muted">Xona / Stol jami hisobi</div>
+            <div id="waiterPlaceTotal" style="font-size:16px; font-weight:800;">0 so‘m</div>
+          </div>
+          <button class="btn" onclick="openReceipt(selectedPlaceKey)">Chek chiqarish</button>
+        </div>
+      </div>
+
+      <div id="waiterRoomManageBox" class="box">
+        <div class="box-title">Xona qo‘shish / Tahrirlash</div>
+        <input id="newRoomName" class="input" type="text" placeholder="Yangi xona nomi (masalan: Xona 9)" />
+        <input id="newRoomInfo" class="input" type="text" placeholder="Tavsifi" />
+        <button class="btn" style="width:100%; margin-bottom:10px;" onclick="addNewRoom()">+ Xona qo‘shish</button>
+
+        <select id="editRoomSelect" class="select" onchange="fillEditRoomInput()"></select>
+        <input id="editRoomNameInput" class="input" type="text" placeholder="Xonaning yangi nomi" />
+        <button class="btn" style="width:100%;" onclick="saveEditedRoom()">Xona nomini saqlash</button>
+      </div>
+    </div>
+
+    <!-- KASSA PANELI (FAQAT TAYINLANGAN KASSIR / GLAVNIY ADMIN) -->
+    <div id="tab-cashier" class="section">
+      <div class="box">
+        <div class="box-title">Kassa — Xona va Stol hisoblarini yopish</div>
+        <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Stollar (1–6)</div>
+        <div id="cashierTablesGrid" class="places-grid"></div>
+        <div style="font-size:12px; font-weight:700; margin:10px 0 6px;">Xonalar</div>
+        <div id="cashierRoomsGrid" class="places-grid"></div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">Kassa hisob-kitobi: <span id="cashierSelectedLabel" style="color:var(--accent);">Stol 1</span></div>
+        <div id="cashierPlaceSummary" class="muted" style="margin-bottom:10px;"></div>
+        <div id="cashierItemsBox"></div>
+        <div class="row-between" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--line);">
+          <div>
+            <div class="muted">Yopiladigan summa</div>
+            <div id="cashierTotalText" style="font-size:16px; font-weight:800;">0 so‘m</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn" onclick="openReceipt(selectedPlaceKey)">Chek</button>
+            <button class="btn btn-green" onclick="closeBillByCashier()">Hisobni yopish</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">Ofitsiantlar hisobi (Bugungi mijozlar va haqqi)</div>
+        <div id="cashierWaitersReport"></div>
+      </div>
+    </div>
+
+    <!-- ADMIN PANEL (FAQAT GLAVNIY ADMIN 606993130 VA TAYINLANGAN ADMINLAR) -->
     <div id="tab-admin" class="section">
-      <div id="adminDashboard">
-        <div class="box">
-          <div class="row-between" style="margin-bottom:10px;">
-            <div>
-              <div class="box-title" style="margin:0;">Admin boshqaruv paneli</div>
-              <div id="adminWho" class="muted">ID: 606993130</div>
-            </div>
-            <span class="pill" style="color:var(--accent);">Faol Admin</span>
+      <div class="box">
+        <div class="row-between" style="margin-bottom:10px;">
+          <div>
+            <div class="box-title" style="margin:0;">Admin boshqaruv paneli</div>
+            <div id="adminWho" class="muted"></div>
           </div>
+          <span class="pill" style="color:var(--accent);" id="adminTierBadge">Admin</span>
+        </div>
 
-          <div class="kpi-grid">
-            <div class="kpi">
-              <div class="muted">Faol buyurtmalar</div>
-              <div id="kpiOrders" class="kpi-val">0</div>
-            </div>
-            <div class="kpi">
-              <div class="muted">Jami tushum (bekor qilinganlarsiz)</div>
-              <div id="kpiRevenue" class="kpi-val">0 so‘m</div>
-            </div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="muted">Faol buyurtmalar</div>
+            <div id="kpiOrders" class="kpi-val">0</div>
+          </div>
+          <div class="kpi">
+            <div class="muted">Jami tushum (bekor qilinganlarsiz)</div>
+            <div id="kpiRevenue" class="kpi-val">0 so‘m</div>
           </div>
         </div>
+      </div>
 
-        <div class="box">
-          <div class="box-title">Admin, Kassir va Ofitsiantlarni Telegram ID orqali qo‘shish</div>
-          <input id="staffTgIdInput" class="input" type="number" placeholder="Xodim Telegram ID (masalan: 123456789)" />
-          <input id="staffNameInput" class="input" type="text" placeholder="Xodim ismi (masalan: Jasur)" />
-          <select id="staffRoleInput" class="select">
-            <option value="admin">Admin (to‘liq boshqaruv)</option>
-            <option value="cashier">Kassir (xona hisobini yopish va chek)</option>
-            <option value="waiter">Ofitsiant (stol va xonalarga xizmat)</option>
-          </select>
-          <button class="btn btn-yellow" style="width:100%; margin-bottom:10px;" onclick="addStaffMember()">+ Telegram ID bilan qo‘shish</button>
-          <div id="staffListBox"></div>
-        </div>
+      <div id="ownerFeeBox" class="box">
+        <div class="box-title">Ofitsiant haqi (kishi boshiga so‘mda — faqat Glavniy Admin)</div>
+        <input id="feePerGuestInput" class="input" type="number" min="0" placeholder="Masalan: 2000" />
+        <button class="btn btn-yellow" style="width:100%;" onclick="saveWaiterFee()">Stavkani saqlash</button>
+      </div>
 
-        <div class="box">
-          <div class="box-title">Admin parolini o‘zgartirish</div>
-          <input id="newAdminPinInput" class="input" type="password" placeholder="Yangi PIN parol (kamida 4 belgi)" />
-          <input id="confirmAdminPinInput" class="input" type="password" placeholder="Yangi PIN parolni tasdiqlang" />
-          <button class="btn btn-yellow" style="width:100%;" onclick="changeAdminPin()">Parolni saqlash</button>
-        </div>
+      <div class="box">
+        <div class="box-title">Xodimlar (Admin, Kassir, Ofitsiant) — Telegram ID bilan qo‘shish / o‘chirish</div>
+        <input id="staffTgIdInput" class="input" type="number" placeholder="Telegram ID (masalan: 123456789)" />
+        <input id="staffNameInput" class="input" type="text" placeholder="Ismi (masalan: Kamol)" />
+        <select id="staffRoleInput" class="select">
+          <option value="waiter">Ofitsiant (faqat Ofitsiant bo‘limi ochiladi)</option>
+          <option value="cashier">Kassir (faqat Kassa bo‘limi ochiladi)</option>
+          <option value="admin">Admin</option>
+        </select>
+        <button class="btn btn-yellow" style="width:100%; margin-bottom:10px;" onclick="addStaffMember()">+ Xodimni qo‘shish</button>
+        <div id="staffListBox"></div>
+      </div>
 
-        <div class="box">
-          <div class="box-title">Yangi taom yoki ichimlik qo‘shish</div>
-          <input id="dishNameInput" class="input" type="text" placeholder="Nomi (masalan: Qozon kabob yoki Kompot)" />
-          <select id="dishCatInput" class="select">
-            <option value="Taomlar">Taomlar</option>
-            <option value="Ichimliklar">Ichimliklar</option>
-            <option value="Oshlar">Oshlar</option>
-            <option value="Kaboblar">Kaboblar</option>
-          </select>
-          <input id="dishPriceInput" class="input" type="number" placeholder="Narxi (so‘mda)" />
-          <input id="dishDescInput" class="input" type="text" placeholder="Qisqa tavsifi" />
-          <input id="dishImgUrlInput" class="input" type="text" placeholder="Rasm havolasi (https://...) yoki pastdan rasm tanlang" />
-          <input id="dishImgFileInput" class="input" type="file" accept="image/*" onchange="handleDishFile(event)" />
-          <button class="btn btn-yellow" style="width:100%;" onclick="addDishItem()">Menyuga qo‘shish</button>
-        </div>
+      <div id="ownerPinBox" class="box">
+        <div class="box-title">Admin parolini o‘zgartirish</div>
+        <input id="newAdminPinInput" class="input" type="password" placeholder="Yangi PIN parol (kamida 4 belgi)" />
+        <input id="confirmAdminPinInput" class="input" type="password" placeholder="Yangi PIN parolni tasdiqlang" />
+        <button class="btn btn-yellow" style="width:100%;" onclick="changeAdminPin()">Parolni saqlash</button>
+      </div>
 
-        <div class="box">
-          <div class="box-title">Orqa fon rasmi va Logo sozlamasi</div>
-          <input id="bgUrlInput" class="input" type="text" placeholder="Orqa fon rasmi havolasi (https://...)" />
-          <input id="bgFileInput" class="input" type="file" accept="image/*" onchange="handleBgFile(event)" />
-          <input id="logoUrlInput" class="input" type="text" placeholder="Oqsuv Choyxonasi logotipi havolasi (https://...)" />
-          <input id="logoFileInput" class="input" type="file" accept="image/*" onchange="handleLogoFile(event)" />
-          <button class="btn" style="width:100%;" onclick="saveBranding()">Fon va Logoni saqlash</button>
-        </div>
+      <div class="box">
+        <div class="box-title">Yangi taom yoki ichimlik qo‘shish</div>
+        <input id="dishNameInput" class="input" type="text" placeholder="Nomi" />
+        <select id="dishCatInput" class="select">
+          <option value="Taomlar">Taomlar</option>
+          <option value="Ichimliklar">Ichimliklar</option>
+          <option value="Oshlar">Oshlar</option>
+          <option value="Kaboblar">Kaboblar</option>
+        </select>
+        <input id="dishPriceInput" class="input" type="number" placeholder="Narxi (so‘mda)" />
+        <input id="dishDescInput" class="input" type="text" placeholder="Tavsifi" />
+        <input id="dishImgUrlInput" class="input" type="text" placeholder="Rasm havolasi (https://...)" />
+        <input id="dishImgFileInput" class="input" type="file" accept="image/*" onchange="handleDishFile(event)" />
+        <button class="btn btn-yellow" style="width:100%;" onclick="addDishItem()">Menyuga qo‘shish</button>
+      </div>
 
-        <div class="box">
-          <div class="box-title">Buyurtmalar (Bekor qilish — tushumdan chiqaradi va o‘chiradi)</div>
-          <div id="adminOrdersBox"></div>
-        </div>
+      <div class="box">
+        <div class="box-title">Orqa fon rasmi va Logo</div>
+        <input id="bgUrlInput" class="input" type="text" placeholder="Fon rasmi havolasi (https://...)" />
+        <input id="bgFileInput" class="input" type="file" accept="image/*" onchange="handleBgFile(event)" />
+        <input id="logoUrlInput" class="input" type="text" placeholder="Logo rasmi havolasi (https://...)" />
+        <input id="logoFileInput" class="input" type="file" accept="image/*" onchange="handleLogoFile(event)" />
+        <button class="btn" style="width:100%;" onclick="saveBranding()">Fon va Logoni saqlash</button>
+      </div>
+
+      <div class="box">
+        <div class="box-title">Buyurtmalar (Bekor qilish — hisob-kitobdan chiqaradi va o‘chiradi)</div>
+        <div id="adminOrdersBox"></div>
       </div>
     </div>
 
     <a class="creator-link" href="https://t.me/Rakhmonov_U" target="_blank">
-      Bot yaratuvchisi bilan bog‘lanish: @Rakhmonov_U
+      Bot yaratuvchisi: @Rakhmonov_U
     </a>
   </div>
 
-  <div class="bottom-bar">
+  <div id="customerBottomBar" class="bottom-bar">
     <div class="bottom-inner">
       <div>
         <div class="muted">Savat jami</div>
@@ -800,6 +880,10 @@
     const DEFAULT_IMG = "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=70";
     const DEFAULT_DRINK_IMG = "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=70";
 
+    function rand4Code() {
+      return String(Math.floor(1000 + Math.random() * 9000));
+    }
+
     let branding = JSON.parse(localStorage.getItem("oqsuv_branding") || "null") || {
       bgUrl: DEFAULT_IMG,
       logoUrl: ""
@@ -819,6 +903,10 @@
         name: `Stol ${i + 1}`,
         kind: "stol",
         info: "Zal",
+        guests: 0,
+        waiter_id: null,
+        waiter_name: "",
+        view_code: rand4Code(),
         items: []
       })),
       ...Array.from({ length: 8 }, (_, i) => ({
@@ -826,12 +914,17 @@
         name: `Xona ${i + 1}`,
         kind: "xona",
         info: "Alohida xona",
+        guests: 0,
+        waiter_id: null,
+        waiter_name: "",
+        view_code: rand4Code(),
         items: []
       }))
     ];
 
-    // { id: 123456789, name: "Ism", role: "admin" | "cashier" | "waiter" }
+    // { id: 123456, name: "Kamol", role: "waiter" | "cashier" | "admin" }
     let staffList = JSON.parse(localStorage.getItem("oqsuv_staff") || "[]");
+    let waiterFeePerGuest = Number(localStorage.getItem("oqsuv_waiter_fee") || 2000);
 
     let selectedCat = "Barchasi";
     let cart = {};
@@ -847,28 +940,29 @@
       localStorage.setItem("oqsuv_places", JSON.stringify(places));
       localStorage.setItem("oqsuv_staff", JSON.stringify(staffList));
       localStorage.setItem("oqsuv_branding", JSON.stringify(branding));
+      localStorage.setItem("oqsuv_waiter_fee", String(waiterFeePerGuest));
     }
 
-    function isOwner() {
-      return Boolean(currentTgId && Number(currentTgId) === Number(OWNER_TELEGRAM_ID));
+    async function pushStaffAndFeeToBackend() {
+      try {
+        await window.OQsuvApp.post("/api/staff", {
+          staff: staffList,
+          waiter_fee_per_guest: waiterFeePerGuest
+        });
+      } catch (e) {}
     }
 
-    function isStaffAdmin() {
-      if (isOwner()) return true;
-      if (!currentTgId) return false;
-      return staffList.some(s => Number(s.id) === Number(currentTgId) && s.role === "admin");
+    async function pushPlacesToBackend() {
+      try {
+        await window.OQsuvApp.post("/api/places/sync", { places });
+      } catch (e) {}
     }
 
-    function isCashierOrAdmin() {
-      if (isStaffAdmin()) return true;
-      if (!currentTgId) return false;
-      return staffList.some(s => Number(s.id) === Number(currentTgId) && s.role === "cashier");
-    }
-
-    function isWaiterOrAbove() {
-      if (isCashierOrAdmin()) return true;
-      if (!currentTgId) return false;
-      return staffList.some(s => Number(s.id) === Number(currentTgId) && s.role === "waiter");
+    function getUserRole() {
+      if (currentTgId && Number(currentTgId) === Number(OWNER_TELEGRAM_ID)) return "owner";
+      if (!currentTgId) return "guest";
+      const found = staffList.find(s => Number(s.id) === Number(currentTgId));
+      return found ? found.role : "guest";
     }
 
     function showToast(msg) {
@@ -886,51 +980,84 @@
       document.getElementById("bgPhoto").style.backgroundImage = `url('${branding.bgUrl || DEFAULT_IMG}')`;
       document.getElementById("heroBanner").style.backgroundImage = `url('${branding.bgUrl || DEFAULT_IMG}')`;
       const logoBox = document.getElementById("brandLogoBox");
-      if (branding.logoUrl) {
-        logoBox.innerHTML = `<img src="${branding.logoUrl}" alt="Logo" />`;
-      } else {
-        logoBox.innerHTML = `OQSUV`;
-      }
+      if (branding.logoUrl) logoBox.innerHTML = `<img src="${branding.logoUrl}" alt="Logo" />`;
+      else logoBox.innerHTML = `OQSUV`;
     }
 
-    function updateVisibilityByRole() {
-      const showAdmin = isStaffAdmin();
-      const adminBtn = document.getElementById("adminNavBtn");
-      adminBtn.style.display = showAdmin ? "inline-block" : "none";
+    function applyRoleLayout() {
+      const role = getUserRole();
+      const navMenu = document.getElementById("nav-menu");
+      const navCart = document.getElementById("nav-cart");
+      const navLiveRoom = document.getElementById("nav-live-room");
+      const navOrders = document.getElementById("nav-orders");
+      const navWaiter = document.getElementById("nav-waiter");
+      const navCashier = document.getElementById("nav-cashier");
+      const navAdmin = document.getElementById("nav-admin");
+      const bottomBar = document.getElementById("customerBottomBar");
+      const subtitle = document.getElementById("roleSubtitle");
 
-      if (!showAdmin && document.getElementById("tab-admin").classList.contains("active")) {
+      // Avval hammasini yashiramiz
+      [navMenu, navCart, navLiveRoom, navOrders, navWaiter, navCashier, navAdmin].forEach(el => el.classList.remove("visible"));
+      bottomBar.classList.remove("visible");
+
+      if (role === "waiter") {
+        // Tayinlangan ofitsiantga faqat Ofitsiant bo'limi ochiladi
+        navWaiter.classList.add("visible");
+        subtitle.textContent = "Ofitsiant paneli • 6 stol va 8 xona";
+        switchTab("waiter");
+      } else if (role === "cashier") {
+        // Tayinlangan kassirga faqat Kassa bo'limi ochiladi
+        navCashier.classList.add("visible");
+        subtitle.textContent = "Kassa paneli • Hisob yopish va chek";
+        switchTab("cashier");
+      } else if (role === "admin") {
+        // Tayinlangan admin
+        navMenu.classList.add("visible");
+        navOrders.classList.add("visible");
+        navWaiter.classList.add("visible");
+        navCashier.classList.add("visible");
+        navAdmin.classList.add("visible");
+        subtitle.textContent = "Admin paneli • O‘qchi Oqsuv Choyxonasi";
+        switchTab("admin");
+      } else if (role === "owner") {
+        // Glavniy admin (606993130) hammasini ko'radi va boshqaradi
+        [navMenu, navCart, navLiveRoom, navOrders, navWaiter, navCashier, navAdmin].forEach(el => el.classList.add("visible"));
+        bottomBar.classList.add("visible");
+        subtitle.textContent = "Glavniy Admin • To‘liq boshqaruv";
+        switchTab("admin");
+      } else {
+        // Mijoz: faqat Menyu, Savat, Xona hisobi (4 xonali kod) va Buyurtmalar
+        navMenu.classList.add("visible");
+        navCart.classList.add("visible");
+        navLiveRoom.classList.add("visible");
+        navOrders.classList.add("visible");
+        bottomBar.classList.add("visible");
+        subtitle.textContent = "Mijoz menyusi • Buyurtma va xona hisobi";
         switchTab("menu");
       }
-
-      const badge = document.getElementById("roleBadge");
-      if (isOwner()) badge.textContent = "Rol: Bosh Admin (Egasi)";
-      else if (isStaffAdmin()) badge.textContent = "Rol: Admin";
-      else if (isCashierOrAdmin()) badge.textContent = "Rol: Kassir";
-      else if (isWaiterOrAbove()) badge.textContent = "Rol: Ofitsiant";
-      else badge.textContent = "Rol: Mehmon";
-
-      const closeBtn = document.getElementById("closePlaceBtn");
-      closeBtn.disabled = !isCashierOrAdmin();
     }
 
     function switchTab(tab) {
-      if (tab === "admin" && !isStaffAdmin()) {
-        showToast("Admin paneli faqat adminlar uchun");
-        return;
-      }
+      const role = getUserRole();
+      if (tab === "waiter" && !["waiter", "admin", "owner"].includes(role)) return;
+      if (tab === "cashier" && !["cashier", "admin", "owner"].includes(role)) return;
+      if (tab === "admin" && !["admin", "owner"].includes(role)) return;
+
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === `tab-${tab}`));
 
       if (tab === "cart") renderCart();
+      if (tab === "live-room") renderGuestRoomSelector();
+      if (tab === "orders") renderOrdersList();
       if (tab === "waiter") renderWaiterPanel();
-      if (tab === "orders") loadOrders();
+      if (tab === "cashier") renderCashierPanel();
       if (tab === "admin") renderAdminPanel();
     }
 
+    /* MIJOZ MENYU / SAVAT / 4 XONALI KOD */
     function renderCategories() {
       const cats = ["Barchasi", ...new Set(dishes.map(d => d.category))];
-      const row = document.getElementById("categoryRow");
-      row.innerHTML = cats.map(c => `
+      document.getElementById("categoryRow").innerHTML = cats.map(c => `
         <button class="cat-btn ${c === selectedCat ? "active" : ""}" onclick="selectCategory('${c.replace(/'/g, "\\'")}')">${c}</button>
       `).join("");
     }
@@ -943,8 +1070,7 @@
 
     function renderMenuGrid() {
       const list = dishes.filter(d => selectedCat === "Barchasi" || d.category === selectedCat);
-      const grid = document.getElementById("menuGrid");
-      grid.innerHTML = list.map(d => {
+      document.getElementById("menuGrid").innerHTML = list.map(d => {
         const qty = cart[d.id] || 0;
         const imgSrc = d.img || (d.category === "Ichimliklar" ? DEFAULT_DRINK_IMG : DEFAULT_IMG);
         return `
@@ -996,7 +1122,7 @@
       const box = document.getElementById("cartBoxList");
       const entries = Object.entries(cart);
       if (!entries.length) {
-        box.innerHTML = `<div class="muted">Savat bo‘sh. Menyudan taom yoki ichimlik tanlang.</div>`;
+        box.innerHTML = `<div class="muted">Savat bo‘sh.</div>`;
         return;
       }
       box.innerHTML = entries.map(([id, q]) => {
@@ -1042,6 +1168,8 @@
         note: document.getElementById("custNote").value.trim(),
         items,
         total: getCartTotal(),
+        guests: 0,
+        waiter_fee: 0,
         status: "Yangi"
       };
 
@@ -1052,9 +1180,9 @@
         document.getElementById("custNote").value = "";
         renderMenuGrid();
         renderCart();
-        showToast("Buyurtma yuborildi!");
+        showToast("Buyurtma 1 marta yuborildi!");
         switchTab("orders");
-        await loadOrders();
+        renderOrdersList();
       } catch (e) {
         orders.unshift({ id: Date.now(), status: "Yangi", total: payload.total, payload });
         cart = {};
@@ -1067,105 +1195,208 @@
       }
     }
 
+    function renderGuestRoomSelector() {
+      const rooms = places.filter(p => p.kind === "xona");
+      document.getElementById("guestRoomSelect").innerHTML = rooms.map(r =>
+        `<option value="${r.key}">${r.name}</option>`
+      ).join("");
+    }
+
+    function checkGuestRoomLive() {
+      const key = document.getElementById("guestRoomSelect").value;
+      const code = document.getElementById("guestRoomCodeInput").value.trim();
+      const place = places.find(p => p.key === key);
+      const resBox = document.getElementById("guestRoomResult");
+
+      if (!place || String(place.view_code) !== code) {
+        resBox.innerHTML = `<div class="item-row" style="color:#fca5a5;">Kod noto‘g‘ri. Xona hisobini ko‘rish uchun ofitsiant bergan 4 xonali kodni kiriting.</div>`;
+        return;
+      }
+
+      const sum = getPlaceTotal(place);
+      resBox.innerHTML = `
+        <div class="item-row">
+          <div class="row-between" style="margin-bottom:6px;">
+            <strong>${place.name} (Onlayn hisob)</strong>
+            <span style="color:var(--accent); font-weight:800;">${fmt(sum)}</span>
+          </div>
+          ${place.items && place.items.length
+            ? place.items.map(it => `<div class="muted">• ${it.name} × ${it.qty} = ${fmt(it.price * it.qty)}${it.note ? ` (${it.note})` : ""}</div>`).join("")
+            : `<div class="muted">Hozircha taom/ichimlik kiritilmagan.</div>`
+          }
+        </div>
+      `;
+    }
+
+    /* OFITSIANT VA KASSA */
     function getPlaceTotal(place) {
       return (place.items || []).reduce((s, it) => s + Number(it.price) * Number(it.qty), 0);
     }
 
+    function getWaiterSummary(waiterId) {
+      const wid = Number(waiterId);
+      const activeGuests = places
+        .filter(p => Number(p.waiter_id) === wid)
+        .reduce((s, p) => s + Number(p.guests || 0), 0);
+      const closedGuests = orders
+        .filter(o => (o.status || (o.payload && o.payload.status)) !== "Bekor qilindi")
+        .filter(o => Number((o.payload && o.payload.waiter_id) ?? o.waiter_id) === wid)
+        .reduce((s, o) => s + Number((o.payload && o.payload.guests) ?? o.guests ?? 0), 0);
+
+      const totalGuests = activeGuests + closedGuests;
+      const earned = totalGuests * Number(waiterFeePerGuest || 0);
+      return { totalGuests, earned };
+    }
+
     function renderWaiterPanel() {
-      updateVisibilityByRole();
+      const role = getUserRole();
+      document.getElementById("waiterFeeInfo").textContent = `Kishi boshiga: ${fmt(waiterFeePerGuest)}`;
+      // Xona qo'shish/tahrirlash faqat Glavniy Admin yoki Admin uchun
+      document.getElementById("waiterRoomManageBox").style.display = ["owner", "admin"].includes(role) ? "block" : "none";
+
+      const myId = currentTgId || OWNER_TELEGRAM_ID;
+      const myStat = getWaiterSummary(myId);
+      document.getElementById("waiterMyStats").innerHTML = `
+        <div class="row-between">
+          <div>
+            <div style="font-weight:800; font-size:13px;">Bugungi mijozlar: ${myStat.totalGuests} kishi</div>
+            <div class="muted">Stavka: ${fmt(waiterFeePerGuest)} / kishi</div>
+          </div>
+          <div style="color:var(--accent); font-weight:800; font-size:15px;">${fmt(myStat.earned)}</div>
+        </div>
+      `;
+
       const tables = places.filter(p => p.kind === "stol");
       const rooms = places.filter(p => p.kind === "xona");
 
       const makeBtn = p => {
         const sum = getPlaceTotal(p);
-        const active = p.key === selectedPlaceKey ? "active" : "";
-        const occ = sum > 0 ? "occupied" : "";
         return `
-          <button class="place-btn ${active} ${occ}" onclick="selectPlace('${p.key}')">
+          <button class="place-btn ${p.key === selectedPlaceKey ? "active" : ""} ${sum > 0 ? "occupied" : ""}" onclick="selectPlaceForWaiter('${p.key}')">
             <div style="font-weight:800;">${p.name}</div>
-            <div class="muted">${sum > 0 ? fmt(sum) : "Bo‘sh"}</div>
+            <div class="muted">${sum > 0 ? fmt(sum) : "Bo‘sh"} • ${p.guests || 0} kishi</div>
           </button>
         `;
       };
 
-      document.getElementById("tablesGrid").innerHTML = tables.map(makeBtn).join("");
-      document.getElementById("roomsGrid").innerHTML = rooms.map(makeBtn).join("");
+      document.getElementById("waiterTablesGrid").innerHTML = tables.map(makeBtn).join("");
+      document.getElementById("waiterRoomsGrid").innerHTML = rooms.map(makeBtn).join("");
 
-      const dishSel = document.getElementById("waiterDishSelect");
-      dishSel.innerHTML = dishes.map(d => `<option value="${d.id}">${d.name} (${fmt(d.price)})</option>`).join("");
+      document.getElementById("waiterDishSelect").innerHTML = dishes.map(d =>
+        `<option value="${d.id}">${d.name} (${fmt(d.price)})</option>`
+      ).join("");
 
       const editRoomSel = document.getElementById("editRoomSelect");
       editRoomSel.innerHTML = rooms.map(r => `<option value="${r.key}">${r.name}</option>`).join("");
       fillEditRoomInput();
 
-      renderSelectedPlaceDetails();
+      renderWaiterSelectedPlace();
     }
 
-    function selectPlace(key) {
+    function selectPlaceForWaiter(key) {
       selectedPlaceKey = key;
       renderWaiterPanel();
     }
 
-    function renderSelectedPlaceDetails() {
+    function renderWaiterSelectedPlace() {
       const place = places.find(p => p.key === selectedPlaceKey) || places[0];
       if (!place) return;
       selectedPlaceKey = place.key;
-      document.getElementById("selectedPlaceLabel").textContent = `${place.name} (${place.info || place.kind})`;
+      document.getElementById("waiterSelectedLabel").textContent = `${place.name} (${place.info || place.kind})`;
+      document.getElementById("waiterGuestsInput").value = place.guests || 0;
+      document.getElementById("waiterPlaceCode").textContent = place.view_code || "----";
 
-      const listBox = document.getElementById("placeItemsList");
+      const box = document.getElementById("waiterItemsBox");
       if (!place.items || !place.items.length) {
-        listBox.innerHTML = `<div class="muted">Bu joyga hali narsa kiritilmagan.</div>`;
+        box.innerHTML = `<div class="muted">Bu joyga hali taom/ichimlik kiritilmagan.</div>`;
       } else {
-        listBox.innerHTML = place.items.map((it, idx) => `
+        box.innerHTML = place.items.map((it, idx) => `
           <div class="item-row row-between">
             <div>
               <div style="font-weight:700; font-size:13px;">${it.name} × ${it.qty} — ${fmt(it.price * it.qty)}</div>
               ${it.note ? `<div class="muted">Olib kirildi: ${it.note}</div>` : ""}
             </div>
-            <button class="btn btn-red" onclick="removePlaceItem(${idx})">✕</button>
+            <button class="btn btn-red" onclick="removeWaiterItem(${idx})">✕</button>
           </div>
         `).join("");
       }
-
-      document.getElementById("placeTotalText").textContent = fmt(getPlaceTotal(place));
+      document.getElementById("waiterPlaceTotal").textContent = fmt(getPlaceTotal(place));
     }
 
-    function addItemToPlace() {
+    function savePlaceGuests() {
+      const place = places.find(p => p.key === selectedPlaceKey);
+      if (!place) return;
+      const g = Math.max(0, Number(document.getElementById("waiterGuestsInput").value) || 0);
+      place.guests = g;
+      place.waiter_id = currentTgId || OWNER_TELEGRAM_ID;
+      place.waiter_name = tgUser ? tgUser.first_name : "Ofitsiant";
+      if (!place.view_code) place.view_code = rand4Code();
+      saveLocalState();
+      pushPlacesToBackend();
+      renderWaiterPanel();
+      showToast(`${place.name}: ${g} kishi saqlandi`);
+    }
+
+    function rotatePlaceCode() {
+      const place = places.find(p => p.key === selectedPlaceKey);
+      if (!place) return;
+      place.view_code = rand4Code();
+      saveLocalState();
+      pushPlacesToBackend();
+      renderWaiterPanel();
+      showToast(`Yangi kod: ${place.view_code}`);
+    }
+
+    function addWaiterItem() {
       const place = places.find(p => p.key === selectedPlaceKey);
       if (!place) return;
       const dishId = Number(document.getElementById("waiterDishSelect").value);
-      const qty = Math.max(1, Number(document.getElementById("waiterQty").value) || 1);
-      const note = document.getElementById("waiterNote").value.trim();
+      const qty = Math.max(1, Number(document.getElementById("waiterQtyInput").value) || 1);
+      const note = document.getElementById("waiterNoteInput").value.trim();
       const dish = dishes.find(d => d.id === dishId);
       if (!dish) return;
 
+      place.waiter_id = place.waiter_id || (currentTgId || OWNER_TELEGRAM_ID);
+      place.waiter_name = place.waiter_name || (tgUser ? tgUser.first_name : "Ofitsiant");
+      if (!place.view_code) place.view_code = rand4Code();
+
       place.items.push({ name: dish.name, price: Number(dish.price), qty, note });
-      document.getElementById("waiterNote").value = "";
-      document.getElementById("waiterQty").value = "1";
+      document.getElementById("waiterNoteInput").value = "";
+      document.getElementById("waiterQtyInput").value = "1";
       saveLocalState();
+      pushPlacesToBackend();
       renderWaiterPanel();
       showToast(`${place.name} hisobiga qo‘shildi`);
     }
 
-    function removePlaceItem(idx) {
+    function removeWaiterItem(idx) {
       const place = places.find(p => p.key === selectedPlaceKey);
       if (!place) return;
       place.items.splice(idx, 1);
       saveLocalState();
+      pushPlacesToBackend();
       renderWaiterPanel();
     }
 
     function addNewRoom() {
       const name = document.getElementById("newRoomName").value.trim();
       const info = document.getElementById("newRoomInfo").value.trim() || "Alohida xona";
-      if (!name) {
-        showToast("Xona nomini kiriting");
-        return;
-      }
-      places.push({ key: "xona_" + Date.now(), name, kind: "xona", info, items: [] });
+      if (!name) return;
+      places.push({
+        key: "xona_" + Date.now(),
+        name,
+        kind: "xona",
+        info,
+        guests: 0,
+        waiter_id: null,
+        waiter_name: "",
+        view_code: rand4Code(),
+        items: []
+      });
       document.getElementById("newRoomName").value = "";
       document.getElementById("newRoomInfo").value = "";
       saveLocalState();
+      pushPlacesToBackend();
       renderWaiterPanel();
       showToast("Yangi xona qo‘shildi");
     }
@@ -1182,16 +1413,120 @@
       const r = places.find(x => x.key === key);
       if (!r || !newName) return;
       r.name = newName;
-      if (selectedPlaceKey === key) selectedPlaceKey = r.key;
       saveLocalState();
+      pushPlacesToBackend();
       renderWaiterPanel();
       showToast("Xona nomi yangilandi");
     }
 
-    function openReceiptForPlace() {
+    function renderCashierPanel() {
+      const tables = places.filter(p => p.kind === "stol");
+      const rooms = places.filter(p => p.kind === "xona");
+
+      const makeBtn = p => {
+        const sum = getPlaceTotal(p);
+        return `
+          <button class="place-btn ${p.key === selectedPlaceKey ? "active" : ""} ${sum > 0 ? "occupied" : ""}" onclick="selectPlaceForCashier('${p.key}')">
+            <div style="font-weight:800;">${p.name}</div>
+            <div class="muted">${sum > 0 ? fmt(sum) : "Bo‘sh"}</div>
+          </button>
+        `;
+      };
+
+      document.getElementById("cashierTablesGrid").innerHTML = tables.map(makeBtn).join("");
+      document.getElementById("cashierRoomsGrid").innerHTML = rooms.map(makeBtn).join("");
+
+      const place = places.find(p => p.key === selectedPlaceKey) || places[0];
+      if (!place) return;
+      selectedPlaceKey = place.key;
+
+      const wFee = Number(place.guests || 0) * Number(waiterFeePerGuest || 0);
+      document.getElementById("cashierSelectedLabel").textContent = place.name;
+      document.getElementById("cashierPlaceSummary").textContent =
+        `Mehmonlar: ${place.guests || 0} kishi • Ofitsiant haqqi (${fmt(waiterFeePerGuest)}/kishi): ${fmt(wFee)} • Kod: ${place.view_code || "-"}`;
+
+      document.getElementById("cashierItemsBox").innerHTML = place.items && place.items.length
+        ? place.items.map(it => `
+            <div class="item-row row-between">
+              <span>${it.name} × ${it.qty}${it.note ? ` (${it.note})` : ""}</span>
+              <strong>${fmt(it.price * it.qty)}</strong>
+            </div>
+          `).join("")
+        : `<div class="muted">Hisob bo‘sh.</div>`;
+
+      document.getElementById("cashierTotalText").textContent = fmt(getPlaceTotal(place));
+
+      // Ofitsiantlar bugungi hisoboti
+      const waiters = staffList.filter(s => s.role === "waiter");
+      const repBox = document.getElementById("cashierWaitersReport");
+      repBox.innerHTML = waiters.length
+        ? waiters.map(w => {
+            const st = getWaiterSummary(w.id);
+            return `
+              <div class="item-row row-between">
+                <div>
+                  <strong>${w.name || "Ofitsiant"}</strong> <span class="muted">(ID: ${w.id})</span>
+                  <div class="muted">Bugun qabul qilgan mijozlar: ${st.totalGuests} kishi</div>
+                </div>
+                <strong style="color:var(--accent);">${fmt(st.earned)}</strong>
+              </div>
+            `;
+          }).join("")
+        : `<div class="muted">Ofitsiantlar hali biriktirilmagan.</div>`;
+    }
+
+    function selectPlaceForCashier(key) {
+      selectedPlaceKey = key;
+      renderCashierPanel();
+    }
+
+    async function closeBillByCashier() {
       const place = places.find(p => p.key === selectedPlaceKey);
+      if (!place || (!place.items.length && !place.guests)) {
+        showToast("Yopiladigan hisob yo‘q");
+        return;
+      }
+
+      const total = getPlaceTotal(place);
+      const guests = Number(place.guests || 0);
+      const wFee = guests * Number(waiterFeePerGuest || 0);
+
+      const payload = {
+        chat_id: currentTgId,
+        customer_name: tgUser ? tgUser.first_name : "Kassir",
+        phone: "-",
+        order_type: place.name,
+        note: place.items.map(x => x.note).filter(Boolean).join(", "),
+        items: place.items,
+        total,
+        guests,
+        waiter_id: place.waiter_id,
+        waiter_name: place.waiter_name,
+        waiter_fee: wFee,
+        status: "Yopildi (Kassa)"
+      };
+
+      try {
+        const res = await window.OQsuvApp.post("/api/orders", payload);
+        if (res && Array.isArray(res.orders)) orders = res.orders;
+      } catch (e) {
+        orders.unshift({ id: Date.now(), status: "Yopildi (Kassa)", total, guests, waiter_id: place.waiter_id, waiter_fee: wFee, payload });
+      }
+
+      place.items = [];
+      place.guests = 0;
+      place.view_code = rand4Code();
+      saveLocalState();
+      pushPlacesToBackend();
+      renderCashierPanel();
+      renderAdminPanel();
+      showToast(`${place.name} hisobi yopildi!`);
+    }
+
+    function openReceipt(placeKey) {
+      const place = places.find(p => p.key === placeKey);
       if (!place || !place.items.length) {
-        showToast("Chek chiqarish uchun mahsulot yo‘q");
+        showToast("Chek chiqarish uchun taom/ichimlik yo‘q");
         return;
       }
       document.getElementById("receiptMeta").textContent = `${place.name} • ${new Date().toLocaleString("uz-UZ")}`;
@@ -1213,90 +1548,70 @@
       document.getElementById("receiptModal").classList.remove("open");
     }
 
-    async function closePlaceBill() {
-      if (!isCashierOrAdmin()) {
-        showToast("Faqat kassir yoki admin hisobni yopa oladi");
+    /* ADMIN PANEL */
+    function saveWaiterFee() {
+      if (getUserRole() !== "owner") {
+        showToast("Faqat Glavniy Admin stavkani o‘zgartira oladi");
         return;
       }
-      const place = places.find(p => p.key === selectedPlaceKey);
-      if (!place || !place.items.length) {
-        showToast("Hisob bo‘sh");
-        return;
-      }
-
-      const total = getPlaceTotal(place);
-      const payload = {
-        chat_id: currentTgId,
-        customer_name: tgUser ? tgUser.first_name : "Kassir",
-        phone: "-",
-        order_type: place.name,
-        note: place.items.map(x => x.note).filter(Boolean).join(", "),
-        items: place.items,
-        total,
-        status: "Yopildi (Kassa)"
-      };
-
-      try {
-        const res = await window.OQsuvApp.post("/api/orders", payload);
-        if (res && Array.isArray(res.orders)) orders = res.orders;
-      } catch (e) {
-        orders.unshift({ id: Date.now(), status: "Yopildi (Kassa)", total, payload });
-      }
-
-      place.items = [];
+      const val = Math.max(0, Number(document.getElementById("feePerGuestInput").value) || 0);
+      waiterFeePerGuest = val;
       saveLocalState();
-      renderWaiterPanel();
+      pushStaffAndFeeToBackend();
       renderAdminPanel();
-      showToast(`${place.name} hisobi yopildi: ${fmt(total)}`);
+      renderWaiterPanel();
+      renderCashierPanel();
+      showToast(`Kishi boshiga haq: ${fmt(waiterFeePerGuest)}`);
     }
 
-    async function loadOrders() {
-      try {
-        const res = await window.OQsuvApp.get("/api/orders");
-        if (res && Array.isArray(res.orders)) {
-          orders = res.orders.filter(o => o.status !== "Bekor qilindi");
-        }
-      } catch (e) {}
-
-      const box = document.getElementById("ordersListBox");
-      if (!orders.length) {
-        box.innerHTML = `<div class="muted">Faol buyurtmalar yo‘q.</div>`;
-      } else {
-        box.innerHTML = orders.map(o => {
-          const p = o.payload || o;
-          const st = o.status || (p && p.status) || "Yangi";
-          return `
-            <div class="item-row">
-              <div class="row-between">
-                <strong>#${o.id} • ${p.order_type || "Buyurtma"}</strong>
-                <span>${fmt(p.total || o.total)}</span>
-              </div>
-              <div class="muted">Mijoz: ${p.customer_name || "Mehmon"} • Holat: <strong>${st}</strong></div>
-            </div>
-          `;
-        }).join("");
+    function addStaffMember() {
+      if (!["owner", "admin"].includes(getUserRole())) return;
+      const id = Number(document.getElementById("staffTgIdInput").value.trim());
+      const name = document.getElementById("staffNameInput").value.trim() || "Xodim";
+      const role = document.getElementById("staffRoleInput").value;
+      if (!id) {
+        showToast("Telegram ID kiriting");
+        return;
       }
+      if (id === OWNER_TELEGRAM_ID) {
+        showToast("Bu ID Glavniy Adminniki");
+        return;
+      }
+      staffList = staffList.filter(s => Number(s.id) !== id);
+      staffList.push({ id, name, role });
+      document.getElementById("staffTgIdInput").value = "";
+      document.getElementById("staffNameInput").value = "";
+      saveLocalState();
+      pushStaffAndFeeToBackend();
+      renderAdminPanel();
+      showToast(`${name} (${id}) qo‘shildi`);
+    }
 
-      if (isStaffAdmin()) renderAdminPanel();
+    function removeStaffMember(id) {
+      if (!["owner", "admin"].includes(getUserRole())) return;
+      staffList = staffList.filter(s => Number(s.id) !== Number(id));
+      saveLocalState();
+      pushStaffAndFeeToBackend();
+      renderAdminPanel();
+      showToast("Xodim o‘chirildi");
     }
 
     function changeAdminPin() {
-      if (!isStaffAdmin()) return;
-      const p1 = document.getElementById("newAdminPinInput").value.trim();
-      const p2 = document.getElementById("confirmAdminPinInput").value.trim();
-      if (p1.length < 4) {
-        showToast("Parol kamida 4 belgidan iborat bo‘lsin");
+      if (getUserRole() !== "owner") {
+        showToast("Faqat Glavniy Admin parolni o‘zgartira oladi");
         return;
       }
-      if (p1 !== p2) {
-        showToast("Parollar bir xil emas");
+      const p1 = document.getElementById("newAdminPinInput").value.trim();
+      const p2 = document.getElementById("confirmAdminPinInput").value.trim();
+      if (p1.length < 4 || p1 !== p2) {
+        showToast("Parol kamida 4 belgi va bir xil bo‘lsin");
         return;
       }
       adminPin = p1;
       localStorage.setItem("oqsuv_admin_pin", adminPin);
       document.getElementById("newAdminPinInput").value = "";
       document.getElementById("confirmAdminPinInput").value = "";
-      showToast("Admin paroli yangilandi");
+      showToast("Parol yangilandi");
     }
 
     function handleDishFile(e) {
@@ -1329,33 +1644,19 @@
       const price = Number(document.getElementById("dishPriceInput").value);
       const desc = document.getElementById("dishDescInput").value.trim();
       const urlVal = document.getElementById("dishImgUrlInput").value.trim();
-
-      if (!name || !price) {
-        showToast("Nomi va narxini kiriting");
-        return;
-      }
+      if (!name || !price) return;
 
       const fallbackImg = category === "Ichimliklar" ? DEFAULT_DRINK_IMG : DEFAULT_IMG;
-      dishes.push({
-        id: Date.now(),
-        name,
-        category,
-        price,
-        desc,
-        img: uploadedDishImg || urlVal || fallbackImg
-      });
-
+      dishes.push({ id: Date.now(), name, category, price, desc, img: uploadedDishImg || urlVal || fallbackImg });
       uploadedDishImg = "";
       document.getElementById("dishNameInput").value = "";
       document.getElementById("dishPriceInput").value = "";
       document.getElementById("dishDescInput").value = "";
       document.getElementById("dishImgUrlInput").value = "";
       document.getElementById("dishImgFileInput").value = "";
-
       saveLocalState();
       renderCategories();
       renderMenuGrid();
-      renderWaiterPanel();
       showToast("Menyuga qo‘shildi");
     }
 
@@ -1368,38 +1669,7 @@
       uploadedLogoImg = "";
       saveLocalState();
       applyBranding();
-      showToast("Fon va logo yangilandi");
-    }
-
-    function addStaffMember() {
-      if (!isStaffAdmin()) return;
-      const id = Number(document.getElementById("staffTgIdInput").value.trim());
-      const name = document.getElementById("staffNameInput").value.trim() || "Xodim";
-      const role = document.getElementById("staffRoleInput").value;
-      if (!id) {
-        showToast("To‘g‘ri Telegram ID kiriting");
-        return;
-      }
-      if (id === OWNER_TELEGRAM_ID) {
-        showToast("Bu ID allaqachon Bosh Admin");
-        return;
-      }
-      staffList = staffList.filter(s => Number(s.id) !== id);
-      staffList.push({ id, name, role });
-      document.getElementById("staffTgIdInput").value = "";
-      document.getElementById("staffNameInput").value = "";
-      saveLocalState();
-      renderAdminPanel();
-      updateVisibilityByRole();
-      showToast(`${name} (${id}) qo‘shildi`);
-    }
-
-    function removeStaffMember(id) {
-      staffList = staffList.filter(s => Number(s.id) !== Number(id));
-      saveLocalState();
-      renderAdminPanel();
-      updateVisibilityByRole();
-      showToast("Xodim ro‘yxatdan o‘chirildi");
+      showToast("Fon va logo saqlandi");
     }
 
     async function setOrderStatusAdmin(orderId, status) {
@@ -1411,51 +1681,71 @@
           orders = orders.filter(o => o.id !== orderId);
         }
       } catch (e) {
-        if (status === "Bekor qilindi") {
-          orders = orders.filter(o => o.id !== orderId);
-        } else {
-          const target = orders.find(o => o.id === orderId);
-          if (target) target.status = status;
-        }
+        if (status === "Bekor qilindi") orders = orders.filter(o => o.id !== orderId);
       }
-
-      showToast(status === "Bekor qilindi" ? `#${orderId} bekor qilindi va hisobdan o‘chirildi` : `#${orderId}: ${status}`);
+      showToast(status === "Bekor qilindi" ? `#${orderId} bekor qilindi va tushumdan o‘chirildi` : `#${orderId}: ${status}`);
       renderAdminPanel();
-      loadOrders();
+      renderOrdersList();
+    }
+
+    function renderOrdersList() {
+      const active = orders.filter(o => (o.status || (o.payload && o.payload.status)) !== "Bekor qilindi");
+      document.getElementById("ordersListBox").innerHTML = active.length
+        ? active.map(o => {
+            const p = o.payload || o;
+            const st = o.status || (p && p.status) || "Yangi";
+            return `
+              <div class="item-row">
+                <div class="row-between">
+                  <strong>#${o.id} • ${p.order_type || "Buyurtma"}</strong>
+                  <span>${fmt(p.total || o.total)}</span>
+                </div>
+                <div class="muted">Mijoz: ${p.customer_name || "Mehmon"} • Holat: <strong>${st}</strong></div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="muted">Buyurtmalar yo‘q.</div>`;
     }
 
     function renderAdminPanel() {
-      if (!isStaffAdmin()) return;
+      const role = getUserRole();
+      if (!["owner", "admin"].includes(role)) return;
 
-      document.getElementById("adminWho").textContent = `Faol ID: ${currentTgId || OWNER_TELEGRAM_ID}`;
+      const isOwnerRole = role === "owner";
+      document.getElementById("adminWho").textContent = `ID: ${currentTgId || OWNER_TELEGRAM_ID}`;
+      document.getElementById("adminTierBadge").textContent = isOwnerRole ? "Glavniy Admin" : "Admin";
+      document.getElementById("ownerFeeBox").style.display = isOwnerRole ? "block" : "none";
+      document.getElementById("ownerPinBox").style.display = isOwnerRole ? "block" : "none";
+      document.getElementById("feePerGuestInput").value = waiterFeePerGuest;
 
       const activeOrders = orders.filter(o => (o.status || (o.payload && o.payload.status)) !== "Bekor qilindi");
-      const totalRevenue = activeOrders.reduce((sum, o) => {
-        const val = (o.payload && o.payload.total) ?? o.total ?? 0;
-        return sum + Number(val);
-      }, 0);
+      const totalRevenue = activeOrders.reduce((s, o) => s + Number((o.payload && o.payload.total) ?? o.total ?? 0), 0);
 
       document.getElementById("kpiOrders").textContent = activeOrders.length;
       document.getElementById("kpiRevenue").textContent = fmt(totalRevenue);
 
-      const roleNames = { admin: "Admin", cashier: "Kassir", waiter: "Ofitsiant" };
-      const staffBox = document.getElementById("staffListBox");
-      staffBox.innerHTML = `
+      const roleLabel = { waiter: "Ofitsiant", cashier: "Kassir", admin: "Admin" };
+      document.getElementById("staffListBox").innerHTML = `
         <div class="item-row row-between">
-          <span><strong>${OWNER_TELEGRAM_ID}</strong> — Bosh Admin (Egasi)</span>
+          <span><strong>${OWNER_TELEGRAM_ID}</strong> — Glavniy Admin</span>
           <span class="muted">Asosiy</span>
         </div>
       ` + (staffList.length
-        ? staffList.map(s => `
-            <div class="item-row row-between">
-              <span><strong>${s.id}</strong> (${s.name || "Xodim"}) — ${roleNames[s.role] || s.role}</span>
-              <button class="btn btn-red" onclick="removeStaffMember(${s.id})">O‘chirish</button>
-            </div>
-          `).join("")
-        : `<div class="muted">Qo‘shimcha admin, kassir yoki ofitsiant hali kiritilmagan.</div>`);
+        ? staffList.map(s => {
+            const st = s.role === "waiter" ? getWaiterSummary(s.id) : null;
+            return `
+              <div class="item-row row-between">
+                <div>
+                  <strong>${s.name || "Xodim"}</strong> <span class="muted">(ID: ${s.id})</span>
+                  <div class="muted">Rol: ${roleLabel[s.role] || s.role}${st ? ` • ${st.totalGuests} kishi (${fmt(st.earned)})` : ""}</div>
+                </div>
+                <button class="btn btn-red" onclick="removeStaffMember(${s.id})">O‘chirish</button>
+              </div>
+            `;
+          }).join("")
+        : `<div class="muted">Qo‘shimcha xodimlar hali kiritilmagan.</div>`);
 
-      const admOrders = document.getElementById("adminOrdersBox");
-      admOrders.innerHTML = activeOrders.length
+      document.getElementById("adminOrdersBox").innerHTML = activeOrders.length
         ? activeOrders.map(o => {
             const p = o.payload || o;
             const st = o.status || (p && p.status) || "Yangi";
@@ -1477,21 +1767,37 @@
         : `<div class="muted">Faol buyurtmalar yo‘q.</div>`;
     }
 
-    async function init() {
-      applyBranding();
-      updateVisibilityByRole();
-      renderCategories();
-      renderMenuGrid();
-      renderWaiterPanel();
-
+    async function syncFromBackend() {
       try {
         await window.OQsuvApp.health();
         document.getElementById("statusDot").classList.add("online");
         document.getElementById("statusText").textContent = "Online";
-        await loadOrders();
+        const st = await window.OQsuvApp.get("/api/state");
+        if (st && st.ok) {
+          if (Array.isArray(st.orders)) orders = st.orders.filter(o => o.status !== "Bekor qilindi");
+          if (Array.isArray(st.staff) && st.staff.length) staffList = st.staff;
+          if (Array.isArray(st.places) && st.places.length) places = st.places;
+          if (typeof st.waiter_fee_per_guest === "number") waiterFeePerGuest = st.waiter_fee_per_guest;
+          saveLocalState();
+        }
       } catch (e) {
         document.getElementById("statusText").textContent = "Kutish rejimi";
       }
+      applyRoleLayout();
+      renderCategories();
+      renderMenuGrid();
+      renderOrdersList();
+      renderWaiterPanel();
+      renderCashierPanel();
+      renderAdminPanel();
+    }
+
+    async function init() {
+      applyBranding();
+      applyRoleLayout();
+      renderCategories();
+      renderMenuGrid();
+      await syncFromBackend();
     }
 
     init();

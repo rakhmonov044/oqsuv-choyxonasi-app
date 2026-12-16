@@ -1261,6 +1261,29 @@
     renderDishes();
     updateBottomBar();
     updateAdminKPIs();
+      const BACKEND_URL = "https://oqsuv-choyxonasi-app.onrender.com";
+
+  window.OQsuvApp = {
+    url: BACKEND_URL,
+    async health() {
+      const r = await fetch(`${BACKEND_URL}/`);
+      return await r.json();
+    },
+    async post(path, data = {}) {
+      const r = await fetch(`${BACKEND_URL}${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      return await r.json();
+    },
+    async get(path = "/") {
+      const r = await fetch(`${BACKEND_URL}${path}`);
+      return await r.json();
+    }
+  };
+
+  window.OQsuvApp.health().catch(() => {});.
   </script>
 </body>
 </html>

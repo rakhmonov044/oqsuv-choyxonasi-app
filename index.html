@@ -7,24 +7,30 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f4f6f9;
       --card: #ffffff;
-      --text: #12151c;
-      --muted: #667085;
+      --text: #111827;
+      --muted: #6b7280;
       --accent: #0f766e;
       --accent-soft: #e6f4f1;
-      --border: #e4e7ec;
-      --danger: #b42318;
+      --border: #e5e7eb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
     }
     body.dark {
-      --bg: #0f131a;
-      --card: #171d28;
-      --text: #f5f7fa;
-      --muted: #98a2b3;
+      --bg: #0c1017;
+      --card: #151b26;
+      --text: #f9fafb;
+      --muted: #9ca3af;
       --accent: #2dd4bf;
       --accent-soft: rgba(45, 212, 191, 0.14);
-      --border: #263042;
-      --danger: #f97066;
+      --border: #253044;
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
     }
     * { box-sizing: border-box; }
     body {
@@ -32,21 +38,21 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 88px;
+      padding-bottom: 92px;
     }
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 25;
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .brand h1 { margin: 0; font-size: 17px; font-weight: 700; }
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 700; }
     .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
     .btn {
       border: 1px solid var(--border);
@@ -63,8 +69,13 @@
       color: #fff;
       border-color: var(--accent);
     }
-    body.dark .btn-primary { color: #091311; }
-    .tabs {
+    body.dark .btn-primary { color: #061412; }
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+    .nav-bar {
       display: flex;
       gap: 8px;
       padding: 12px 16px 4px;
@@ -74,7 +85,7 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
       font-size: 13px;
       white-space: nowrap;
@@ -85,8 +96,8 @@
       color: #fff;
       border-color: var(--accent);
     }
-    body.dark .chip.active { color: #091311; }
-    .container { padding: 12px 16px; }
+    body.dark .chip.active { color: #061412; }
+    .container { padding: 10px 16px; }
     .search-box {
       width: 100%;
       padding: 10px 14px;
@@ -95,7 +106,7 @@
       background: var(--card);
       color: var(--text);
       font-size: 14px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .card {
@@ -104,7 +115,16 @@
       border-radius: 16px;
       padding: 14px;
     }
-    .dish-top { display: flex; justify-content: space-between; gap: 12px; }
+    .dish-img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: var(--bg);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .dish-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .dish-title { margin: 0; font-size: 16px; font-weight: 700; }
     .dish-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
     .price { font-weight: 700; color: var(--accent); font-size: 15px; white-space: nowrap; }
@@ -131,6 +151,38 @@
       justify-content: space-between;
       gap: 8px;
     }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .section-title { font-size: 15px; font-weight: 700; margin: 4px 0 10px; }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .kpi .lbl { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 16px; font-weight: 700; margin-top: 4px; }
     .cart-bar {
       position: fixed;
       left: 0;
@@ -145,44 +197,27 @@
       gap: 12px;
       z-index: 30;
     }
-    .section-title { font-size: 15px; font-weight: 700; margin: 4px 0 10px; }
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 14px;
-    }
-    .badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
     .toast {
       position: fixed;
-      top: 68px;
+      top: 66px;
       left: 50%;
       transform: translateX(-50%);
-      background: #12151c;
+      background: #111827;
       color: #fff;
       padding: 9px 16px;
       border-radius: 999px;
       font-size: 13px;
-      z-index: 50;
+      z-index: 60;
       display: none;
     }
-    .nav-bottom {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
+    .preview-thumb {
+      width: 100%;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      display: none;
     }
   </style>
 </head>
@@ -197,19 +232,22 @@
 
   <div class="toast" id="toast"></div>
 
-  <div class="container">
-    <div class="nav-bottom">
-      <button class="chip active" data-view="menu" type="button">🍽️ Menyu</button>
-      <button class="chip" data-view="checkout" type="button">🛒 Savatcha (<span id="cart-count-badge">0</span>)</button>
-      <button class="chip" data-view="orders" type="button">📦 Buyurtmalarim</button>
-    </div>
+  <div class="nav-bar">
+    <button class="chip active" data-view="menu" type="button">🍽️ Menyu</button>
+    <button class="chip" data-view="checkout" type="button">🛒 Savatcha (<span id="cart-count-badge">0</span>)</button>
+    <button class="chip" data-view="orders" type="button">📦 Buyurtmalarim</button>
+    <button class="chip" data-view="admin" type="button">🛠️ Admin Panel</button>
+  </div>
 
+  <div class="container">
+    <!-- 1. MIJOZ KATALOGI -->
     <div id="view-menu">
-      <input class="search-box" id="search-input" type="text" placeholder="Taom yoki choy qidiring..." />
-      <div class="tabs" id="category-tabs"></div>
+      <input class="search-box" id="search-input" type="text" placeholder="Taom yoki ichimlik qidiring..." />
+      <div class="nav-bar" style="padding:0 0 10px 0;" id="category-tabs"></div>
       <div class="grid" id="dishes-grid"></div>
     </div>
 
+    <!-- 2. SAVATCHA VA BUYURTMA -->
     <div id="view-checkout" style="display:none;">
       <div class="card">
         <div class="section-title">Savatcha tarkibi</div>
@@ -243,8 +281,8 @@
           </select>
         </div>
         <div class="field">
-          <label>Izoh (ixtiyoriy)</label>
-          <textarea id="order-note" rows="2" placeholder="Masalan: achchiqroq bo‘lsin, limon qo‘shing..."></textarea>
+          <label>Izoh</label>
+          <textarea id="order-note" rows="2" placeholder="Qo‘shimcha tilak yoki izoh..."></textarea>
         </div>
         <button class="btn btn-primary" id="submit-order-btn" style="width:100%;" type="button">
           Buyurtma berish • <span id="checkout-total">0 so‘m</span>
@@ -252,9 +290,90 @@
       </div>
     </div>
 
+    <!-- 3. MIJOZ BUYURTMALARI -->
     <div id="view-orders" style="display:none;">
       <div class="section-title">Mening buyurtmalarim</div>
       <div id="orders-list" class="grid"></div>
+    </div>
+
+    <!-- 4. ADMIN PANEL -->
+    <div id="view-admin" style="display:none;">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="lbl">Jami buyurtmalar</div>
+          <div class="val" id="kpi-orders-count">0</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Tushum (UZS)</div>
+          <div class="val" id="kpi-revenue">0 so‘m</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Taxminiy tannarx</div>
+          <div class="val" id="kpi-cogs">0 so‘m</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Taxminiy sof foyda</div>
+          <div class="val" id="kpi-profit">0 so‘m</div>
+        </div>
+      </div>
+
+      <!-- Taom / Ichimlik qo'shish va rasm yuklash -->
+      <div class="card" style="margin-bottom:12px;">
+        <div class="section-title">Taom yoki ichimlik qo‘shish (Rasm bilan)</div>
+        <div class="field">
+          <label>Nomi</label>
+          <input id="new-dish-name" type="text" placeholder="Masalan: Choynakli Ko‘k Choy yoki Qozon Kabob" />
+        </div>
+        <div class="field">
+          <label>Kategoriya</label>
+          <select id="new-dish-category">
+            <option value="Issiq taomlar">Issiq taomlar</option>
+            <option value="Shashlik & Kabob">Shashlik & Kabob</option>
+            <option value="Choy & Ichimliklar">Choy & Ichimliklar</option>
+            <option value="Salat & Non">Salat & Non</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Boshlang‘ich narx (so‘m)</label>
+          <input id="new-dish-price" type="number" min="1000" step="500" placeholder="25000" />
+        </div>
+        <div class="field">
+          <label>Taxminiy tannarx (so‘m)</label>
+          <input id="new-dish-cost" type="number" min="0" step="500" placeholder="15000" />
+        </div>
+        <div class="field">
+          <label>Vazni / Hajmi va tayyorlanish vaqti</label>
+          <input id="new-dish-meta" type="text" placeholder="Masalan: 500 ml • 5 daq" />
+        </div>
+        <div class="field">
+          <label>Tavsifi</label>
+          <input id="new-dish-desc" type="text" placeholder="Qisqacha ta’rif..." />
+        </div>
+        <div class="field">
+          <label>Rasm faylini tanlash (telefon/kompyuterdan)</label>
+          <input id="new-dish-file" type="file" accept="image/*" />
+          <img id="new-dish-preview" class="preview-thumb" alt="Rasm ko‘rinishi" />
+        </div>
+        <div class="field">
+          <label>Yoki rasm havolasi (URL — ixtiyoriy)</label>
+          <input id="new-dish-url" type="url" placeholder="https://..." />
+        </div>
+        <button class="btn btn-primary" id="add-dish-btn" style="width:100%;" type="button">
+          + Menyuga qo‘shish
+        </button>
+      </div>
+
+      <!-- Buyurtmalarni boshqarish -->
+      <div class="card" style="margin-bottom:12px;">
+        <div class="section-title">Buyurtmalar oqimi (KDS / Kuryer)</div>
+        <div id="admin-orders-list" class="grid"></div>
+      </div>
+
+      <!-- Menyu mahsulotlarini boshqarish -->
+      <div class="card">
+        <div class="section-title">Menyudagi mahsulotlar (Narx / Rasm / O‘chirish)</div>
+        <div id="admin-dishes-list" class="grid"></div>
+      </div>
     </div>
   </div>
 
@@ -267,7 +386,7 @@
   </div>
 
   <script>
-    // Backend API ulash uchun manzil (keyinchalik server URL ga almashtiriladi)
+    // Backend API manzili (server ko‘tarilgach shu yerga HTTPS URL yoziladi)
     const API_BASE_URL = "";
 
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -285,8 +404,9 @@
     }
 
     const CATEGORIES = ["Barchasi", "Issiq taomlar", "Shashlik & Kabob", "Choy & Ichimliklar", "Salat & Non"];
+    const ORDER_STATUSES = ["NEW", "ACCEPTED", "PREPARING", "READY", "ON_THE_WAY", "DELIVERED", "CANCELLED", "REJECTED"];
 
-    const DISHES = [
+    const DEFAULT_DISHES = [
       {
         id: "osh-oqsuv",
         category: "Issiq taomlar",
@@ -294,31 +414,17 @@
         weight: "350 g",
         prepTime: "15 daq",
         desc: "Qozonda damlangan an’anaviy o‘zbek oshi, bedana tuxumi va qazi bilan.",
+        image: "",
+        basePrice: 36000,
+        unitCost: 22000,
         portions: [
           { label: "0.7 pors", addPrice: 0 },
           { label: "1 pors", addPrice: 10000 },
           { label: "Katta (1.5)", addPrice: 22000 }
         ],
-        basePrice: 36000,
         extras: [
           { label: "Qazi (+12 000)", price: 12000 },
           { label: "Tuxum (+4 000)", price: 4000 }
-        ]
-      },
-      {
-        id: "shashlik-qozi",
-        category: "Shashlik & Kabob",
-        name: "Qo‘y Go‘shti Shashlik",
-        weight: "180 g",
-        prepTime: "20 daq",
-        desc: "Cho‘g‘da pishirilgan sarxil qo‘y go‘shti va piyoz sirkasi bilan.",
-        portions: [
-          { label: "1 six", addPrice: 0 },
-          { label: "2 six", addPrice: 24000 }
-        ],
-        basePrice: 26000,
-        extras: [
-          { label: "Qo‘shimcha piyoz (+3 000)", price: 3000 }
         ]
       },
       {
@@ -328,46 +434,66 @@
         weight: "800 ml",
         prepTime: "5 daq",
         desc: "Xushbo‘y ko‘k choy, limon va yalpiz barglari bilan.",
+        image: "",
+        basePrice: 12000,
+        unitCost: 5000,
         portions: [
           { label: "0.8 L", addPrice: 0 },
           { label: "1.2 L", addPrice: 5000 }
         ],
-        basePrice: 12000,
         extras: [
-          { label: "Limon bo‘laklari (+4 000)", price: 4000 },
+          { label: "Limon (+4 000)", price: 4000 },
           { label: "Asal (+6 000)", price: 6000 }
         ]
       },
       {
-        id: "achchiq-chuchuk",
-        category: "Salat & Non",
-        name: "Achchiq-Chuchuk & Patir",
-        weight: "250 g",
-        prepTime: "7 daq",
-        desc: "Yangi pomidor, bodring, ko‘katlar va issiq patir non.",
+        id: "shashlik-qozi",
+        category: "Shashlik & Kabob",
+        name: "Qo‘y Go‘shti Shashlik",
+        weight: "180 g",
+        prepTime: "20 daq",
+        desc: "Cho‘g‘da pishirilgan sarxil qo‘y go‘shti va piyoz sirkasi bilan.",
+        image: "",
+        basePrice: 26000,
+        unitCost: 16000,
         portions: [
-          { label: "Standart", addPrice: 0 }
+          { label: "1 six", addPrice: 0 },
+          { label: "2 six", addPrice: 24000 }
         ],
-        basePrice: 18000,
-        extras: [
-          { label: "Qo‘shimcha patir (+6 000)", price: 6000 }
-        ]
+        extras: [{ label: "Piyoz (+3 000)", price: 3000 }]
       }
     ];
 
-    const STORAGE_CART = "oqsuv_cart_v1";
-    const STORAGE_ORDERS = "oqsuv_orders_v1";
+    const KEY_DISHES = "oqsuv_dishes_v2";
+    const KEY_CART = "oqsuv_cart_v2";
+    const KEY_ORDERS = "oqsuv_orders_v2";
+
+    let dishes = JSON.parse(localStorage.getItem(KEY_DISHES) || "null") || DEFAULT_DISHES;
+    let cart = JSON.parse(localStorage.getItem(KEY_CART) || "[]");
+    let orders = JSON.parse(localStorage.getItem(KEY_ORDERS) || "[]");
 
     let activeCategory = "Barchasi";
     let searchQuery = "";
-    let cart = JSON.parse(localStorage.getItem(STORAGE_CART) || "[]");
-    let localOrders = JSON.parse(localStorage.getItem(STORAGE_ORDERS) || "[]");
+    let uploadedImageDataUrl = "";
     let isSubmitting = false;
-
     const selectedOptions = {};
-    DISHES.forEach(d => {
-      selectedOptions[d.id] = { portionIndex: 0, extraIndices: [] };
-    });
+
+    function ensureOptionState() {
+      dishes.forEach(d => {
+        if (!selectedOptions[d.id]) {
+          selectedOptions[d.id] = { portionIndex: 0, extraIndices: [] };
+        }
+      });
+    }
+
+    function saveAll() {
+      localStorage.setItem(KEY_DISHES, JSON.stringify(dishes));
+      localStorage.setItem(KEY_CART, JSON.stringify(cart));
+      localStorage.setItem(KEY_ORDERS, JSON.stringify(orders));
+      ensureOptionState();
+      updateCartSummary();
+      updateAdminKPIs();
+    }
 
     function formatUZS(amount) {
       return `${Number(amount || 0).toLocaleString("uz-UZ").replace(/,/g, " ")} so‘m`;
@@ -377,47 +503,40 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.style.display = "block";
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
-    }
-
-    function saveCart() {
-      localStorage.setItem(STORAGE_CART, JSON.stringify(cart));
-      updateCartSummary();
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => { el.style.display = "none"; }, 2400);
     }
 
     function getDishUnitPrice(dish, opt) {
       const pAdd = dish.portions[opt.portionIndex] ? dish.portions[opt.portionIndex].addPrice : 0;
-      const eAdd = opt.extraIndices.reduce((sum, idx) => {
-        return sum + (dish.extras[idx] ? dish.extras[idx].price : 0);
-      }, 0);
-      return dish.basePrice + pAdd + eAdd;
+      const eAdd = (opt.extraIndices || []).reduce((s, idx) => s + (dish.extras[idx] ? dish.extras[idx].price : 0), 0);
+      return Number(dish.basePrice || 0) + Number(pAdd || 0) + Number(eAdd || 0);
     }
 
     function addToCart(dishId) {
-      const dish = DISHES.find(d => d.id === dishId);
+      const dish = dishes.find(d => d.id === dishId);
       if (!dish) return;
-      const opt = selectedOptions[dishId];
-      const portion = dish.portions[opt.portionIndex];
-      const chosenExtras = opt.extraIndices.map(i => dish.extras[i].label);
+      const opt = selectedOptions[dishId] || { portionIndex: 0, extraIndices: [] };
+      const portion = dish.portions[opt.portionIndex] || { label: "Standart", addPrice: 0 };
+      const extras = (opt.extraIndices || []).map(i => dish.extras[i].label);
       const unitPrice = getDishUnitPrice(dish, opt);
-      const key = `${dish.id}__${portion.label}__${chosenExtras.join(",")}`;
+      const key = `${dish.id}__${portion.label}__${extras.join(",")}`;
 
-      const existing = cart.find(item => item.key === key);
-      if (existing) {
-        existing.qty += 1;
-      } else {
+      const found = cart.find(i => i.key === key);
+      if (found) found.qty += 1;
+      else {
         cart.push({
           key,
           dishId: dish.id,
           name: dish.name,
           portion: portion.label,
-          extras: chosenExtras,
+          extras,
           unitPrice,
+          unitCost: Number(dish.unitCost || 0),
           qty: 1
         });
       }
-      saveCart();
+      saveAll();
       showToast(`${dish.name} savatchaga qo‘shildi`);
     }
 
@@ -426,17 +545,17 @@
       if (idx === -1) return;
       cart[idx].qty += delta;
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      saveCart();
+      saveAll();
       renderCartView();
     }
 
-    function getTotal() {
-      return cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+    function getCartTotal() {
+      return cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
     }
 
     function updateCartSummary() {
-      const count = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalStr = formatUZS(getTotal());
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const totalStr = formatUZS(getCartTotal());
       document.getElementById("cart-count-badge").textContent = count;
       document.getElementById("bar-total").textContent = totalStr;
       document.getElementById("checkout-total").textContent = totalStr;
@@ -446,85 +565,91 @@
       const wrap = document.getElementById("category-tabs");
       wrap.innerHTML = "";
       CATEGORIES.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `chip ${cat === activeCategory ? "active" : ""}`;
-        btn.textContent = cat;
-        btn.onclick = () => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `chip ${cat === activeCategory ? "active" : ""}`;
+        b.textContent = cat;
+        b.onclick = () => {
           activeCategory = cat;
           renderCategories();
           renderDishes();
         };
-        wrap.appendChild(btn);
+        wrap.appendChild(b);
       });
     }
 
     function renderDishes() {
+      ensureOptionState();
       const grid = document.getElementById("dishes-grid");
-      const filtered = DISHES.filter(d => {
-        const matchCat = activeCategory === "Barchasi" || d.category === activeCategory;
-        const q = searchQuery.trim().toLowerCase();
-        const matchQ = !q || d.name.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q);
-        return matchCat && matchQ;
+      const q = searchQuery.trim().toLowerCase();
+      const list = dishes.filter(d => {
+        const cOk = activeCategory === "Barchasi" || d.category === activeCategory;
+        const sOk = !q || d.name.toLowerCase().includes(q) || (d.desc || "").toLowerCase().includes(q);
+        return cOk && sOk;
       });
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="card"><p style="margin:0;color:var(--muted);">Mos taom topilmadi.</p></div>`;
+      if (!list.length) {
+        grid.innerHTML = `<div class="card"><p style="margin:0;color:var(--muted);">Taom yoki ichimlik topilmadi.</p></div>`;
         return;
       }
 
       grid.innerHTML = "";
-      filtered.forEach(dish => {
+      list.forEach(dish => {
         const opt = selectedOptions[dish.id];
         const unitPrice = getDishUnitPrice(dish, opt);
         const card = document.createElement("div");
         card.className = "card";
 
+        const imgHtml = dish.image
+          ? `<img class="dish-img" loading="lazy" src="${dish.image}" alt="${dish.name}" />`
+          : "";
+
         card.innerHTML = `
+          ${imgHtml}
           <div class="dish-top">
             <div>
               <h3 class="dish-title">${dish.name}</h3>
-              <div class="dish-meta">${dish.weight} • ~${dish.prepTime}</div>
+              <div class="dish-meta">${dish.weight || ""} ${dish.prepTime ? "• ~" + dish.prepTime : ""}</div>
             </div>
             <div class="price">${formatUZS(unitPrice)}</div>
           </div>
-          <p class="dish-meta" style="font-size:13px;margin-top:8px;">${dish.desc}</p>
-          <div class="options" id="portions-${dish.id}"></div>
-          <div class="options" id="extras-${dish.id}"></div>
+          <p class="dish-meta" style="font-size:13px;margin-top:8px;">${dish.desc || ""}</p>
+          <div class="options" id="p-${dish.id}"></div>
+          <div class="options" id="e-${dish.id}"></div>
           <div class="card-footer">
             <span class="badge">${dish.category}</span>
             <button class="btn btn-primary" type="button" id="add-${dish.id}">+ Savatchaga</button>
           </div>
         `;
 
-        const pWrap = card.querySelector(`#portions-${dish.id}`);
-        dish.portions.forEach((p, idx) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = `opt-btn ${opt.portionIndex === idx ? "selected" : ""}`;
-          b.textContent = p.label;
-          b.onclick = () => {
+        const pWrap = card.querySelector(`#p-${dish.id}`);
+        (dish.portions || []).forEach((p, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `opt-btn ${opt.portionIndex === idx ? "selected" : ""}`;
+          btn.textContent = p.label;
+          btn.onclick = () => {
             selectedOptions[dish.id].portionIndex = idx;
             renderDishes();
           };
-          pWrap.appendChild(b);
+          pWrap.appendChild(btn);
         });
 
-        const eWrap = card.querySelector(`#extras-${dish.id}`);
-        dish.extras.forEach((ex, idx) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          const isSel = opt.extraIndices.includes(idx);
-          b.className = `opt-btn ${isSel ? "selected" : ""}`;
-          b.textContent = ex.label;
-          b.onclick = () => {
+        const eWrap = card.querySelector(`#e-${dish.id}`);
+        (dish.extras || []).forEach((ex, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const sel = (opt.extraIndices || []).includes(idx);
+          btn.className = `opt-btn ${sel ? "selected" : ""}`;
+          btn.textContent = ex.label;
+          btn.onclick = () => {
             const arr = selectedOptions[dish.id].extraIndices;
-            const pos = arr.indexOf(idx);
-            if (pos > -1) arr.splice(pos, 1);
+            const i = arr.indexOf(idx);
+            if (i > -1) arr.splice(i, 1);
             else arr.push(idx);
             renderDishes();
           };
-          eWrap.appendChild(b);
+          eWrap.appendChild(btn);
         });
 
         card.querySelector(`#add-${dish.id}`).onclick = () => addToCart(dish.id);
@@ -535,7 +660,7 @@
     function renderCartView() {
       const list = document.getElementById("cart-items-list");
       if (!cart.length) {
-        list.innerHTML = `<p style="margin:0;color:var(--muted);">Savatcha bo‘sh. Menyudan taom tanlang.</p>`;
+        list.innerHTML = `<p style="margin:0;color:var(--muted);">Savatcha bo‘sh.</p>`;
         return;
       }
       list.innerHTML = cart.map(item => `
@@ -547,7 +672,7 @@
           </div>
           <div style="display:flex;align-items:center;gap:6px;">
             <button class="btn" type="button" onclick="changeQty('${item.key}', -1)">-</button>
-            <span style="min-width:20px;text-align:center;">${item.qty}</span>
+            <span>${item.qty}</span>
             <button class="btn" type="button" onclick="changeQty('${item.key}', 1)">+</button>
           </div>
         </div>
@@ -556,34 +681,201 @@
 
     function renderOrdersView() {
       const list = document.getElementById("orders-list");
-      if (!localOrders.length) {
+      if (!orders.length) {
         list.innerHTML = `<div class="card"><p style="margin:0;color:var(--muted);">Hali buyurtmalar yo‘q.</p></div>`;
         return;
       }
-      list.innerHTML = localOrders.map(o => `
+      list.innerHTML = orders.map(o => `
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <strong>#${o.id}</strong>
             <span class="badge">${o.status}</span>
           </div>
           <div class="dish-meta">${o.createdAt} • ${o.deliveryType} • ${o.paymentMethod}</div>
+          ${o.courier ? `<div class="dish-meta">Kuryer: ${o.courier}</div>` : ""}
           <div style="margin-top:8px;font-weight:700;">${formatUZS(o.total)}</div>
         </div>
       `).join("");
     }
 
+    function updateAdminKPIs() {
+      const validOrders = orders.filter(o => !["CANCELLED", "REJECTED"].includes(o.status));
+      const revenue = validOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+      const cogs = validOrders.reduce((s, o) => s + Number(o.cogs || 0), 0);
+      const profit = revenue - cogs;
+      document.getElementById("kpi-orders-count").textContent = orders.length;
+      document.getElementById("kpi-revenue").textContent = formatUZS(revenue);
+      document.getElementById("kpi-cogs").textContent = formatUZS(cogs);
+      document.getElementById("kpi-profit").textContent = formatUZS(profit);
+    }
+
+    function renderAdminView() {
+      updateAdminKPIs();
+      const aOrders = document.getElementById("admin-orders-list");
+      if (!orders.length) {
+        aOrders.innerHTML = `<p style="margin:0;color:var(--muted);">Buyurtmalar hali kelmadi.</p>`;
+      } else {
+        aOrders.innerHTML = orders.map((o, i) => `
+          <div style="border:1px solid var(--border);border-radius:12px;padding:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>#${o.id}</strong>
+              <span class="badge">${o.status}</span>
+            </div>
+            <div class="dish-meta">${o.phone || ""} • ${formatUZS(o.total)}</div>
+            <div class="field" style="margin-top:8px;margin-bottom:6px;">
+              <label>Holatni o‘zgartirish</label>
+              <select onchange="updateOrderStatus(${i}, this.value)">
+                ${ORDER_STATUSES.map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Kuryer biriktirish</label>
+              <input type="text" value="${o.courier || ""}" placeholder="Kuryer ismi..." onchange="assignCourier(${i}, this.value)" />
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const aDishes = document.getElementById("admin-dishes-list");
+      aDishes.innerHTML = dishes.map((d, idx) => `
+        <div style="border:1px solid var(--border);border-radius:12px;padding:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <strong>${d.name}</strong>
+              <div class="dish-meta">${d.category} • ${d.image ? "Rasm bor" : "Rasm yo‘q"}</div>
+            </div>
+            <button class="btn btn-danger" type="button" onclick="deleteDish(${idx})">O‘chirish</button>
+          </div>
+          <div class="field" style="margin-top:8px;margin-bottom:0;">
+            <label>Narx (so‘m)</label>
+            <input type="number" value="${d.basePrice}" step="500" onchange="updateDishPrice(${idx}, this.value)" />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateOrderStatus(index, newStatus) {
+      if (!orders[index]) return;
+      orders[index].status = newStatus;
+      saveAll();
+      renderAdminView();
+      showToast(`Buyurtma holati: ${newStatus}`);
+    }
+
+    function assignCourier(index, courierName) {
+      if (!orders[index]) return;
+      orders[index].courier = courierName.trim();
+      saveAll();
+      showToast("Kuryer biriktirildi");
+    }
+
+    function updateDishPrice(index, newPrice) {
+      if (!dishes[index]) return;
+      const val = Number(newPrice);
+      if (val > 0) {
+        dishes[index].basePrice = val;
+        saveAll();
+        renderDishes();
+        showToast("Narx yangilandi");
+      }
+    }
+
+    function deleteDish(index) {
+      if (!dishes[index]) return;
+      dishes.splice(index, 1);
+      saveAll();
+      renderDishes();
+      renderAdminView();
+      showToast("Mahsulot o‘chirildi");
+    }
+
+    // Rasm faylini o'qish va siqish
+    document.getElementById("new-dish-file").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxW = 800;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadedImageDataUrl = canvas.toDataURL("image/webp", 0.78);
+          const prev = document.getElementById("new-dish-preview");
+          prev.src = uploadedImageDataUrl;
+          prev.style.display = "block";
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("add-dish-btn").onclick = () => {
+      const name = document.getElementById("new-dish-name").value.trim();
+      const category = document.getElementById("new-dish-category").value;
+      const basePrice = Number(document.getElementById("new-dish-price").value);
+      const unitCost = Number(document.getElementById("new-dish-cost").value || 0);
+      const metaRaw = document.getElementById("new-dish-meta").value.trim();
+      const desc = document.getElementById("new-dish-desc").value.trim();
+      const urlVal = document.getElementById("new-dish-url").value.trim();
+
+      if (!name || !basePrice || basePrice <= 0) {
+        showToast("Nom va to‘g‘ri narx kiriting");
+        return;
+      }
+
+      const [weightPart, prepPart] = metaRaw.split("•").map(s => (s || "").trim());
+      const finalImage = uploadedImageDataUrl || urlVal || "";
+
+      dishes.unshift({
+        id: `dish-${Date.now()}`,
+        category,
+        name,
+        weight: weightPart || "Standart",
+        prepTime: prepPart || "10 daq",
+        desc: desc || `${name} — O’qchi Oqsuv Choyxonasi`,
+        image: finalImage,
+        basePrice,
+        unitCost,
+        portions: [{ label: "Standart", addPrice: 0 }],
+        extras: []
+      });
+
+      uploadedImageDataUrl = "";
+      document.getElementById("new-dish-name").value = "";
+      document.getElementById("new-dish-price").value = "";
+      document.getElementById("new-dish-cost").value = "";
+      document.getElementById("new-dish-meta").value = "";
+      document.getElementById("new-dish-desc").value = "";
+      document.getElementById("new-dish-file").value = "";
+      document.getElementById("new-dish-url").value = "";
+      const prev = document.getElementById("new-dish-preview");
+      prev.src = "";
+      prev.style.display = "none";
+
+      saveAll();
+      renderDishes();
+      renderAdminView();
+      showToast("Menyuga qo‘shildi!");
+    };
+
     function switchView(viewName) {
-      ["menu", "checkout", "orders"].forEach(v => {
+      ["menu", "checkout", "orders", "admin"].forEach(v => {
         document.getElementById(`view-${v}`).style.display = v === viewName ? "block" : "none";
       });
-      document.querySelectorAll(".nav-bottom .chip").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.view === viewName);
+      document.querySelectorAll(".nav-bar .chip").forEach(btn => {
+        if (btn.dataset.view) btn.classList.toggle("active", btn.dataset.view === viewName);
       });
       if (viewName === "checkout") renderCartView();
       if (viewName === "orders") renderOrdersView();
+      if (viewName === "admin") renderAdminView();
     }
 
-    document.querySelectorAll(".nav-bottom .chip").forEach(btn => {
+    document.querySelectorAll(".nav-bar .chip[data-view]").forEach(btn => {
       btn.onclick = () => switchView(btn.dataset.view);
     });
     document.getElementById("open-checkout-btn").onclick = () => switchView("checkout");
@@ -598,7 +890,7 @@
     document.getElementById("submit-order-btn").onclick = async () => {
       if (isSubmitting) return;
       if (!cart.length) {
-        showToast("Avval savatchaga taom qo‘shing");
+        showToast("Avval savatchaga mahsulot qo‘shing");
         return;
       }
       const phone = document.getElementById("customer-phone").value.trim();
@@ -612,16 +904,9 @@
       const btn = document.getElementById("submit-order-btn");
       btn.disabled = true;
 
-      const payload = {
-        idempotency_key: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-        init_data: tg ? tg.initData : "",
-        delivery_type: document.getElementById("delivery-type").value,
-        phone,
-        address,
-        payment_method: document.getElementById("payment-method").value,
-        note: document.getElementById("order-note").value.trim(),
-        items: cart
-      };
+      const total = getCartTotal();
+      const cogs = cart.reduce((s, item) => s + Number(item.unitCost || 0) * item.qty, 0);
+      const idemKey = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
       try {
         if (API_BASE_URL) {
@@ -629,39 +914,49 @@
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              "Idempotency-Key": payload.idempotency_key
+              "Idempotency-Key": idemKey
             },
-            body: JSON.stringify(payload)
+            body: JSON.stringify({
+              init_data: tg ? tg.initData : "",
+              delivery_type: document.getElementById("delivery-type").value,
+              phone,
+              address,
+              payment_method: document.getElementById("payment-method").value,
+              note: document.getElementById("order-note").value.trim(),
+              items: cart
+            })
           });
-          if (!res.ok) throw new Error("Server xatosi");
+          if (!res.ok) throw new Error("API xatosi");
           const data = await res.json();
-          localOrders.unshift({
+          orders.unshift({
             id: data.order_id || `OQ-${Date.now().toString().slice(-5)}`,
             status: data.status || "NEW",
-            total: data.total || getTotal(),
-            deliveryType: payload.delivery_type,
-            paymentMethod: payload.payment_method,
+            total: data.total || total,
+            cogs: data.cogs || cogs,
+            phone,
+            deliveryType: document.getElementById("delivery-type").value,
+            paymentMethod: document.getElementById("payment-method").value,
             createdAt: new Date().toLocaleString("uz-UZ")
           });
         } else {
-          // Backend hali ulanmaguncha lokal navbatda saqlanadi
-          localOrders.unshift({
+          orders.unshift({
             id: `OQ-${Date.now().toString().slice(-5)}`,
-            status: "NEW (Backend ulanmagan)",
-            total: getTotal(),
-            deliveryType: payload.delivery_type,
-            paymentMethod: payload.payment_method,
+            status: "NEW",
+            total,
+            cogs,
+            phone,
+            deliveryType: document.getElementById("delivery-type").value,
+            paymentMethod: document.getElementById("payment-method").value,
             createdAt: new Date().toLocaleString("uz-UZ")
           });
         }
 
-        localStorage.setItem(STORAGE_ORDERS, JSON.stringify(localOrders));
         cart = [];
-        saveCart();
+        saveAll();
         showToast("Buyurtma qabul qilindi!");
         switchView("orders");
       } catch (err) {
-        showToast("Buyurtma yuborishda xatolik yuz berdi");
+        showToast("Buyurtma yuborishda xatolik");
       } finally {
         isSubmitting = false;
         btn.disabled = false;
@@ -671,6 +966,7 @@
     renderCategories();
     renderDishes();
     updateCartSummary();
+    updateAdminKPIs();
   </script>
 </body>
 </html>
